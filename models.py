@@ -97,7 +97,25 @@ def init_db(db_path: Path | str | None = None) -> None:
                 status TEXT NOT NULL DEFAULT 'Verified',
                 annual_benefit_inr INTEGER DEFAULT 0,
                 required_docs_json TEXT DEFAULT '[]',
+                required_fields TEXT DEFAULT '[]',
                 benefit_summary TEXT DEFAULT '',
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS uploaded_documents (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                citizen_id INTEGER NOT NULL REFERENCES citizens(id) ON DELETE CASCADE,
+                application_id INTEGER REFERENCES applications(id) ON DELETE SET NULL,
+                original_filename TEXT NOT NULL,
+                stored_filename TEXT NOT NULL,
+                detected_mime TEXT NOT NULL,
+                file_size_bytes INTEGER NOT NULL,
+                keep_file INTEGER NOT NULL DEFAULT 0,
+                file_deleted INTEGER NOT NULL DEFAULT 1,
+                extracted_fields_json TEXT NOT NULL,
+                confirmed_fields_json TEXT DEFAULT '{}',
+                confirmed INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL
             );
 
@@ -128,6 +146,11 @@ def init_db(db_path: Path | str | None = None) -> None:
             );
             """
         )
+        # Non-destructive column migration for existing DBs
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(schemes)").fetchall()}
+        if "required_fields" not in cols:
+            conn.execute("ALTER TABLE schemes ADD COLUMN required_fields TEXT DEFAULT '[]'")
+            conn.commit()
     sync_schemes_to_db(db_path)
 
 
@@ -149,13 +172,15 @@ def sync_schemes_to_db(db_path: Path | str | None = None) -> None:
             instructions = s.get("application_instructions")
             instructions_json = json.dumps(instructions) if instructions else None
             status = str(s.get("status") or ("Verified" if official_url else "Pending Verification"))
+            req_fields = s.get("required_fields")
+            req_fields_json = json.dumps(req_fields) if isinstance(req_fields, list) else "[]"
             conn.execute(
                 """
                 INSERT INTO schemes (
                     id, name, name_kn, level, category, portal,
                     official_url, application_instructions, status,
-                    annual_benefit_inr, required_docs_json, benefit_summary, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    annual_benefit_inr, required_docs_json, required_fields, benefit_summary, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     sid,
@@ -169,6 +194,7 @@ def sync_schemes_to_db(db_path: Path | str | None = None) -> None:
                     status,
                     int(s.get("annual_benefit_inr", 0)),
                     json.dumps(s.get("required_docs", [])),
+                    req_fields_json,
                     str(s.get("benefit_summary", "")),
                     now,
                 ),
@@ -313,6 +339,7 @@ def get_scheme_by_id(scheme_id: str, db_path: Path | str | None = None) -> dict[
         "status": row["status"],
         "annual_benefit_inr": int(row["annual_benefit_inr"] or 0),
         "required_docs": json.loads(row["required_docs_json"] or "[]"),
+        "required_fields": json.loads(row["required_fields"] or "[]"),
         "benefit_summary": row["benefit_summary"] or "",
         "updated_at": row["updated_at"],
     }
@@ -323,9 +350,10 @@ def update_scheme_portal_info(
     official_url: str | None = None,
     application_instructions: list[str] | str | None = None,
     status: str | None = None,
+    required_fields: list[str] | None = None,
     db_path: Path | str | None = None,
 ) -> dict[str, Any] | None:
-    """Update official_url, application_instructions, or verification status in the schemes table."""
+    """Update official_url, application_instructions, status, or required_fields in the schemes table."""
     existing = get_scheme_by_id(scheme_id, db_path)
     if existing is None:
         return None
@@ -338,15 +366,18 @@ def update_scheme_portal_info(
         lines = [ln.strip() for ln in str(application_instructions).splitlines() if ln.strip()]
         new_instr_raw = json.dumps(lines) if lines else None
     new_status = existing["status"] if status is None else status.strip()
+    new_req_fields = existing["required_fields"] if required_fields is None else [
+        str(f).strip() for f in required_fields if str(f).strip()
+    ]
 
     with get_connection(db_path) as conn:
         conn.execute(
             """
             UPDATE schemes
-            SET official_url = ?, application_instructions = ?, status = ?, updated_at = ?
+            SET official_url = ?, application_instructions = ?, status = ?, required_fields = ?, updated_at = ?
             WHERE id = ?
             """,
-            (new_url, new_instr_raw, new_status, utc_now_iso(), scheme_id),
+            (new_url, new_instr_raw, new_status, json.dumps(new_req_fields), utc_now_iso(), scheme_id),
         )
         conn.commit()
     return get_scheme_by_id(scheme_id, db_path)
@@ -694,3 +725,137 @@ def simulate_demo_submission(
         db_path=db_path,
     )
     return _row_to_application(row)  # type: ignore[return-value]
+
+
+# ---------------- Uploaded Documents Repository ----------------
+
+
+def _row_to_uploaded_doc(row: sqlite3.Row | None) -> dict[str, Any] | None:
+    if row is None:
+        return None
+    return {
+        "id": int(row["id"]),
+        "citizen_id": int(row["citizen_id"]),
+        "application_id": row["application_id"],
+        "original_filename": row["original_filename"],
+        "stored_filename": row["stored_filename"],
+        "detected_mime": row["detected_mime"],
+        "file_size_bytes": int(row["file_size_bytes"]),
+        "keep_file": bool(row["keep_file"]),
+        "file_deleted": bool(row["file_deleted"]),
+        "extracted_fields": json.loads(row["extracted_fields_json"] or "{}"),
+        "confirmed_fields": json.loads(row["confirmed_fields_json"] or "{}"),
+        "confirmed": bool(row["confirmed"]),
+        "created_at": row["created_at"],
+        "updated_at": row["updated_at"],
+    }
+
+
+def create_uploaded_document(
+    citizen_id: int,
+    original_filename: str,
+    stored_filename: str,
+    detected_mime: str,
+    file_size_bytes: int,
+    keep_file: bool,
+    file_deleted: bool,
+    extracted_fields: dict[str, Any],
+    application_id: int | None = None,
+    db_path: Path | str | None = None,
+) -> dict[str, Any]:
+    now = utc_now_iso()
+    with get_connection(db_path) as conn:
+        cur = conn.execute(
+            """
+            INSERT INTO uploaded_documents (
+                citizen_id, application_id, original_filename, stored_filename,
+                detected_mime, file_size_bytes, keep_file, file_deleted,
+                extracted_fields_json, confirmed_fields_json, confirmed,
+                created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, '{}', 0, ?, ?)
+            """,
+            (
+                int(citizen_id),
+                application_id,
+                original_filename,
+                stored_filename,
+                detected_mime,
+                int(file_size_bytes),
+                1 if keep_file else 0,
+                1 if file_deleted else 0,
+                json.dumps(extracted_fields),
+                now,
+                now,
+            ),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM uploaded_documents WHERE id = ?", (cur.lastrowid,)).fetchone()
+    return _row_to_uploaded_doc(row)  # type: ignore[return-value]
+
+
+def get_uploaded_document_by_id(upload_id: int, db_path: Path | str | None = None) -> dict[str, Any] | None:
+    with get_connection(db_path) as conn:
+        row = conn.execute("SELECT * FROM uploaded_documents WHERE id = ?", (int(upload_id),)).fetchone()
+    return _row_to_uploaded_doc(row)
+
+
+def list_uploaded_documents_for_citizen(citizen_id: int, db_path: Path | str | None = None) -> list[dict[str, Any]]:
+    with get_connection(db_path) as conn:
+        rows = conn.execute(
+            "SELECT * FROM uploaded_documents WHERE citizen_id = ? ORDER BY id DESC",
+            (int(citizen_id),),
+        ).fetchall()
+    return [_row_to_uploaded_doc(r) for r in rows if r is not None]  # type: ignore[misc]
+
+
+def confirm_uploaded_document(
+    upload_id: int,
+    citizen_id: int,
+    confirmed_fields: dict[str, Any],
+    db_path: Path | str | None = None,
+) -> dict[str, Any]:
+    existing = get_uploaded_document_by_id(upload_id, db_path)
+    if existing is None:
+        raise LookupError("Uploaded document not found")
+    if existing["citizen_id"] != int(citizen_id):
+        raise PermissionError("Access denied: you do not own this upload")
+
+    now = utc_now_iso()
+    with get_connection(db_path) as conn:
+        conn.execute(
+            """
+            UPDATE uploaded_documents
+            SET confirmed_fields_json = ?, confirmed = 1, updated_at = ?
+            WHERE id = ?
+            """,
+            (json.dumps(confirmed_fields), now, int(upload_id)),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM uploaded_documents WHERE id = ?", (int(upload_id),)).fetchone()
+    return _row_to_uploaded_doc(row)  # type: ignore[return-value]
+
+
+def mark_uploaded_document_deleted(
+    upload_id: int,
+    citizen_id: int,
+    db_path: Path | str | None = None,
+) -> dict[str, Any]:
+    existing = get_uploaded_document_by_id(upload_id, db_path)
+    if existing is None:
+        raise LookupError("Uploaded document not found")
+    if existing["citizen_id"] != int(citizen_id):
+        raise PermissionError("Access denied: you do not own this upload")
+
+    now = utc_now_iso()
+    with get_connection(db_path) as conn:
+        conn.execute(
+            """
+            UPDATE uploaded_documents
+            SET keep_file = 0, file_deleted = 1, updated_at = ?
+            WHERE id = ?
+            """,
+            (now, int(upload_id)),
+        )
+        conn.commit()
+        row = conn.execute("SELECT * FROM uploaded_documents WHERE id = ?", (int(upload_id),)).fetchone()
+    return _row_to_uploaded_doc(row)  # type: ignore[return-value]

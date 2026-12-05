@@ -24,9 +24,11 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, Tabl
 
 try:
     from backend.doc_predictor import DOC_LABELS
+    from backend.field_checker import build_portal_required_fields_checklist
     from backend.office_guidance import enrich_discrepancies_with_office_guidance
 except ImportError:
     from doc_predictor import DOC_LABELS  # type: ignore
+    from field_checker import build_portal_required_fields_checklist  # type: ignore
     from office_guidance import enrich_discrepancies_with_office_guidance  # type: ignore
 
 
@@ -113,6 +115,7 @@ def generate_application_pdf_bytes(
     docs = application.get("documents") or []
     checks = application.get("check_results") or {}
     discrepancies = enrich_discrepancies_with_office_guidance(checks.get("discrepancies") or [])
+    portal_reqs = build_portal_required_fields_checklist(scheme, fv, docs, checks)
 
     elements: list[Any] = [
         Paragraph("YojanaGraph — Student Application Pack", title_style),
@@ -154,7 +157,7 @@ def generate_application_pdf_bytes(
         ["Age (Years)", str(fv.get("age", "-"))],
         ["Annual Income (INR)", f"Rs. {int(float(fv.get('annual_income', 0))):,}"],
         ["Gender", str(fv.get("gender", "-"))],
-        ["Role / Category", str(fv.get("role", "-"))],
+        ["Role / Category", f"{fv.get('role', '-')} / {fv.get('category') or '-'}"],
         ["Area Type", str(fv.get("area_type", "-"))],
     ]
     personal_table = Table(personal_rows, colWidths=[55 * mm, 119 * mm])
@@ -217,6 +220,8 @@ def generate_application_pdf_bytes(
                     meta_parts.append(f"Valid Until: {d['valid_until']}")
                 if d.get("dob"):
                     meta_parts.append(f"DOB: {d['dob']}")
+                if d.get("category"):
+                    meta_parts.append(f"Category: {d['category']}")
                 meta_text = " | ".join(meta_parts)
             else:
                 status_str = "[ ] Missing"
@@ -282,6 +287,27 @@ def generate_application_pdf_bytes(
             ("FONTSIZE", (0, 0), (-1, -1), 8.5),
         ]))
         elements.append(prob_table)
+
+    if portal_reqs.get("verified") and portal_reqs.get("pack_fields"):
+        elements.append(Paragraph("5. Portal-Ready Confirmed Data Fields", section_style))
+        portal_rows = [[
+            Paragraph("<b>Portal Field</b>", cell_style),
+            Paragraph("<b>Confirmed Value</b>", cell_style),
+        ]]
+        for pf in portal_reqs["pack_fields"]:
+            portal_rows.append([
+                Paragraph(str(pf["label"]), cell_style),
+                Paragraph(str(pf["value"]), cell_style),
+            ])
+        portal_table = Table(portal_rows, colWidths=[65 * mm, 109 * mm])
+        portal_table.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e2e8f0")),
+            ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("PADDING", (0, 0), (-1, -1), 5),
+            ("FONTSIZE", (0, 0), (-1, -1), 8.5),
+        ]))
+        elements.append(portal_table)
 
     doc.build(elements, onFirstPage=_draw_footer, onLaterPages=_draw_footer)
     return buf.getvalue()

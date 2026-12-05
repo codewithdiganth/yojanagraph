@@ -47,6 +47,7 @@ ALLOWED_PROFILE_KEYS: tuple[str, ...] = (
     "gender",
     "role",
     "area_type",
+    "category",
 )
 
 ALLOWED_DOCUMENT_KEYS: tuple[str, ...] = (
@@ -58,7 +59,10 @@ ALLOWED_DOCUMENT_KEYS: tuple[str, ...] = (
     "annual_income",
     "issue_date",
     "valid_until",
+    "category",
     "extraction_mode",
+    "ocr_confidences",
+    "confirmed",
 )
 
 # Matches 12-digit Aadhaar-like numbers (with optional spaces or hyphens)
@@ -121,6 +125,7 @@ def sanitize_profile_for_storage(profile: dict[str, Any]) -> dict[str, Any]:
         "gender": str(profile.get("gender", "All")).strip() or "All",
         "role": str(profile.get("role", "student")).strip() or "student",
         "area_type": str(profile.get("area_type", "Rural")).strip() or "Rural",
+        "category": scrub_sensitive_text(str(profile.get("category", "")).strip()),
     }
 
 
@@ -151,7 +156,10 @@ def sanitize_documents_for_storage(documents: list[dict[str, Any]]) -> list[dict
             "annual_income": parsed_income,
             "issue_date": str(doc.get("issue_date", "")).strip(),
             "valid_until": str(doc.get("valid_until", "")).strip(),
+            "category": scrub_sensitive_text(str(doc.get("category", "")).strip()),
             "extraction_mode": str(doc.get("extraction_mode", "in_memory")).strip() or "in_memory",
+            "ocr_confidences": doc.get("ocr_confidences") if isinstance(doc.get("ocr_confidences"), dict) else {},
+            "confirmed": bool(doc.get("confirmed", True)),
         })
     return sanitized
 

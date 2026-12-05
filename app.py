@@ -39,22 +39,29 @@ try:
         predict_document_mismatches,
     )
     from backend.engine import evaluate_eligibility, load_schemes
+    from backend.field_checker import build_portal_required_fields_checklist
     from backend.models import (
         DEFAULT_DB_PATH,
         authenticate_citizen,
         confirm_and_prepare_application,
+        confirm_uploaded_document,
         create_application,
         create_citizen,
+        create_uploaded_document,
         get_application_by_id,
         get_citizen_by_id,
         get_scheme_by_id,
+        get_uploaded_document_by_id,
         init_db,
         list_activity_logs,
         list_applications_for_citizen,
+        list_uploaded_documents_for_citizen,
         log_activity,
+        mark_uploaded_document_deleted,
         simulate_demo_submission,
         update_application,
     )
+    from backend.ocr_extractor import discard_sensitive_numbers, extract_document_via_ocr
     from backend.office_guidance import enrich_discrepancies_with_office_guidance
     from backend.pdf_generator import generate_application_pdf_bytes
     from backend.security import (
@@ -62,6 +69,13 @@ try:
         is_safe_local_redirect,
         sanitize_documents_for_storage,
         sanitize_profile_for_storage,
+    )
+    from backend.upload_security import (
+        MAX_UPLOAD_BYTES,
+        UploadValidationError,
+        delete_upload_file,
+        resolve_safe_upload_path,
+        save_secure_upload,
     )
 except ImportError:  # Allow running directly as `python backend/app.py`
     from config import Config, is_demo_mode  # type: ignore
@@ -73,22 +87,29 @@ except ImportError:  # Allow running directly as `python backend/app.py`
         predict_document_mismatches,
     )
     from engine import evaluate_eligibility, load_schemes  # type: ignore
+    from field_checker import build_portal_required_fields_checklist  # type: ignore
     from models import (  # type: ignore
         DEFAULT_DB_PATH,
         authenticate_citizen,
         confirm_and_prepare_application,
+        confirm_uploaded_document,
         create_application,
         create_citizen,
+        create_uploaded_document,
         get_application_by_id,
         get_citizen_by_id,
         get_scheme_by_id,
+        get_uploaded_document_by_id,
         init_db,
         list_activity_logs,
         list_applications_for_citizen,
+        list_uploaded_documents_for_citizen,
         log_activity,
+        mark_uploaded_document_deleted,
         simulate_demo_submission,
         update_application,
     )
+    from ocr_extractor import discard_sensitive_numbers, extract_document_via_ocr  # type: ignore
     from office_guidance import enrich_discrepancies_with_office_guidance  # type: ignore
     from pdf_generator import generate_application_pdf_bytes  # type: ignore
     from security import (  # type: ignore
@@ -97,11 +118,19 @@ except ImportError:  # Allow running directly as `python backend/app.py`
         sanitize_documents_for_storage,
         sanitize_profile_for_storage,
     )
+    from upload_security import (  # type: ignore
+        MAX_UPLOAD_BYTES,
+        UploadValidationError,
+        delete_upload_file,
+        resolve_safe_upload_path,
+        save_secure_upload,
+    )
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
 TEMPLATE_DIR = BASE_DIR / "templates"
+UPLOAD_DIR = BASE_DIR / "uploads"
 
 load_dotenv(BASE_DIR / ".env")
 
@@ -111,9 +140,10 @@ app = Flask(
     static_url_path="",
     template_folder=str(TEMPLATE_DIR),
 )
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB in-memory cap
+app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_BYTES + 64 * 1024  # 5 MB file + multipart overhead
 app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
 app.config["DATABASE_PATH"] = os.getenv("YOJANAGRAPH_DB_PATH") or str(DEFAULT_DB_PATH)
+app.config["UPLOAD_DIR"] = os.getenv("YOJANAGRAPH_UPLOAD_DIR") or str(UPLOAD_DIR)
 app.config["DEMO_MODE"] = Config.DEMO_MODE
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
@@ -123,6 +153,15 @@ _INITIALIZED_DB_PATHS: set[str] = set()
 
 def _db_path() -> str:
     return str(app.config.get("DATABASE_PATH") or DEFAULT_DB_PATH)
+
+
+def _upload_dir() -> Path:
+    return Path(app.config.get("UPLOAD_DIR") or UPLOAD_DIR)
+
+
+@app.errorhandler(413)
+def _handle_payload_too_large(_err: Any) -> Any:
+    return jsonify({"error": "File exceeds the 5 MB upload limit."}), 413
 
 
 def _ensure_db_initialized() -> None:
@@ -280,6 +319,7 @@ def _build_review_context(
             copy_fields.append({"label": f"{dlabel} — Valid Until", "value": str(d["valid_until"])})
 
     logs = list_activity_logs(citizen["id"], application_id=app_rec["id"], db_path=_db_path())
+    portal_requirements = build_portal_required_fields_checklist(scheme, fv, docs, checks)
 
     return {
         "citizen": citizen,
@@ -291,6 +331,7 @@ def _build_review_context(
         "discrepancies": discrepancies,
         "has_problems": has_problems,
         "checklist_items": checklist_items,
+        "portal_requirements": portal_requirements,
         "can_open_portal": can_open_portal,
         "copy_fields": copy_fields,
         "activity_logs": logs,
@@ -645,10 +686,17 @@ def api_get_application(application_id: int) -> Any:
         return err_resp
     scheme = get_scheme_by_id(app_rec["scheme_id"], db_path=_db_path())  # type: ignore[index]
     logs = list_activity_logs(citizen["id"], application_id=application_id, db_path=_db_path())  # type: ignore[index]
+    portal_reqs = build_portal_required_fields_checklist(
+        scheme or {},
+        app_rec.get("field_values") or {},  # type: ignore[union-attr]
+        app_rec.get("documents") or [],  # type: ignore[union-attr]
+        app_rec.get("check_results") or {},  # type: ignore[union-attr]
+    )
     return jsonify({
         "application": app_rec,
         "scheme": scheme,
         "activity_logs": logs,
+        "portal_requirements": portal_reqs,
     })
 
 
@@ -1013,6 +1061,283 @@ def download_application_pdf(application_id: int) -> Any:
         as_attachment=True,
         download_name=f"yojanagraph_application_{application_id}.pdf",
     )
+
+
+# ---------------- Secure Document Upload + OCR Extraction Routes ----------------
+
+
+@app.post("/api/uploads/extract")
+def api_upload_and_extract() -> Any:
+    """
+    Securely upload PNG/JPG/JPEG/PDF (<=5 MB, validated by real bytes),
+    run pytesseract (eng+kan) + pdf2image OCR, discard Aadhaar/bank/OTP numbers,
+    and delete the file immediately unless keep_file=true.
+    """
+    citizen, err_resp = _require_citizen_or_response()
+    if err_resp is not None:
+        return err_resp
+
+    if "file" not in request.files:
+        return jsonify({"error": "No file part provided."}), 400
+    uploaded = request.files["file"]
+    content_bytes = uploaded.read()
+    filename = uploaded.filename or ""
+    keep_file = str(request.form.get("keep_file", "false")).strip().lower() in ("1", "true", "on", "yes")
+
+    app_id_raw = str(request.form.get("application_id", "")).strip()
+    application_id: int | None = None
+    if app_id_raw:
+        try:
+            application_id = int(app_id_raw)
+        except ValueError:
+            return jsonify({"error": "Invalid application_id."}), 400
+        app_rec = get_application_by_id(application_id, db_path=_db_path())
+        if app_rec is None:
+            return jsonify({"error": "Application not found."}), 404
+        if app_rec["citizen_id"] != citizen["id"]:  # type: ignore[index]
+            return jsonify({"error": "Forbidden: you do not own this application."}), 403
+
+    upload_dir = _upload_dir()
+    try:
+        stored = save_secure_upload(filename, content_bytes, upload_dir)
+    except UploadValidationError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    stored_path = Path(stored["stored_path"])  # type: ignore[arg-type]
+    stored_filename = str(stored["stored_filename"])
+    file_deleted = False
+    try:
+        extraction = extract_document_via_ocr(
+            file_path=stored_path,
+            mime_type=str(stored["detected_mime"]),
+            original_filename=str(stored["original_filename"]),
+        )
+    except Exception as exc:
+        delete_upload_file(upload_dir, stored_filename)
+        return jsonify({"error": f"OCR extraction failed: {exc}"}), 422
+    finally:
+        if not keep_file:
+            file_deleted = delete_upload_file(upload_dir, stored_filename)
+
+    upload_rec = create_uploaded_document(
+        citizen_id=citizen["id"],  # type: ignore[index]
+        original_filename=str(stored["original_filename"]),
+        stored_filename=stored_filename,
+        detected_mime=str(stored["detected_mime"]),
+        file_size_bytes=int(stored["file_size_bytes"]),  # type: ignore[arg-type]
+        keep_file=keep_file,
+        file_deleted=file_deleted,
+        extracted_fields=extraction,
+        application_id=application_id,
+        db_path=_db_path(),
+    )
+
+    log_activity(
+        citizen_id=citizen["id"],  # type: ignore[index]
+        action="DOCUMENT_OCR_EXTRACTED",
+        application_id=application_id,
+        details={
+            "upload_id": upload_rec["id"],
+            "mime": stored["detected_mime"],
+            "keep_file": keep_file,
+            "file_deleted": file_deleted,
+            "aadhaar_discarded": extraction.get("aadhaar_discarded", False),
+        },
+        db_path=_db_path(),
+    )
+
+    safe_upload = {k: v for k, v in upload_rec.items() if k != "stored_filename"}
+    return jsonify({
+        "upload": safe_upload,
+        "extraction": extraction,
+    }), 201
+
+
+@app.post("/api/uploads/<int:upload_id>/confirm")
+def api_confirm_upload_fields(upload_id: int) -> Any:
+    """
+    Student confirms/corrects OCR-extracted fields ('Please check and correct')
+    before values are used for checks or portal data pack.
+    """
+    citizen, err_resp = _require_citizen_or_response()
+    if err_resp is not None:
+        return err_resp
+
+    upload_rec = get_uploaded_document_by_id(upload_id, db_path=_db_path())
+    if upload_rec is None:
+        return jsonify({"error": "Upload not found."}), 404
+    if upload_rec["citizen_id"] != citizen["id"]:  # type: ignore[index]
+        return jsonify({"error": "Forbidden: you do not own this upload."}), 403
+
+    payload = request.get_json(silent=True) or {}
+    if not payload.get("confirmed", True):
+        return jsonify({"error": "Student confirmation is required before using extracted fields."}), 400
+
+    # Strip any Aadhaar/bank/OTP numbers if student pasted one while editing
+    raw_fields = payload.get("fields") or payload
+    cleaned_map: dict[str, str] = {}
+    aadhaar_discarded = False
+    for key in (
+        "name",
+        "father_name",
+        "dob",
+        "income_amount",
+        "issue_date",
+        "expiry_date",
+        "certificate_type",
+        "category",
+    ):
+        val = str(raw_fields.get(key, "") or "").strip()
+        cleaned_val, found_aadhaar = discard_sensitive_numbers(val)
+        if found_aadhaar:
+            aadhaar_discarded = True
+        cleaned_map[key] = cleaned_val.strip()
+
+    income_digits = "".join(ch for ch in cleaned_map["income_amount"] if ch.isdigit())
+    doc_entry = {
+        "doc_type": (cleaned_map["certificate_type"] or "unknown").lower().replace(" ", "_"),
+        "filename": upload_rec["original_filename"],
+        "name": cleaned_map["name"],
+        "father_name": cleaned_map["father_name"],
+        "dob": cleaned_map["dob"],
+        "annual_income": int(income_digits) if income_digits else None,
+        "issue_date": cleaned_map["issue_date"],
+        "valid_until": cleaned_map["expiry_date"],
+        "category": cleaned_map["category"],
+        "extraction_mode": "pytesseract_ocr_confirmed",
+        "ocr_confidences": (upload_rec.get("extracted_fields") or {}).get("fields", {}),
+        "confirmed": True,
+    }
+
+    try:
+        clean_docs = sanitize_documents_for_storage([doc_entry])
+    except SensitiveDataError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    confirmed_rec = confirm_uploaded_document(
+        upload_id=upload_id,
+        citizen_id=citizen["id"],  # type: ignore[index]
+        confirmed_fields=clean_docs[0],
+        db_path=_db_path(),
+    )
+
+    # Optionally delete kept file if student unchecks keep_file on confirm
+    if "keep_file" in payload and not bool(payload.get("keep_file")):
+        if delete_upload_file(_upload_dir(), upload_rec["stored_filename"]):
+            confirmed_rec = mark_uploaded_document_deleted(
+                upload_id=upload_id,
+                citizen_id=citizen["id"],  # type: ignore[index]
+                db_path=_db_path(),
+            )
+
+    updated_app = None
+    app_id = payload.get("application_id") or upload_rec.get("application_id")
+    if app_id:
+        app_rec = get_application_by_id(int(app_id), db_path=_db_path())
+        if app_rec is None:
+            return jsonify({"error": "Application not found."}), 404
+        if app_rec["citizen_id"] != citizen["id"]:  # type: ignore[index]
+            return jsonify({"error": "Forbidden: you do not own this application."}), 403
+
+        existing_docs = [
+            d for d in (app_rec.get("documents") or [])
+            if not (d.get("doc_type") == clean_docs[0]["doc_type"] and d.get("filename") == clean_docs[0]["filename"])
+        ]
+        merged_docs = [*existing_docs, clean_docs[0]]
+        checks = _evaluate_application_checks(app_rec["field_values"], merged_docs, app_rec["scheme_id"])
+        updated_app = update_application(
+            application_id=int(app_id),
+            citizen_id=citizen["id"],  # type: ignore[index]
+            documents=merged_docs,
+            check_results=checks,
+            status="Ready for Review",
+            db_path=_db_path(),
+        )
+
+    log_activity(
+        citizen_id=citizen["id"],  # type: ignore[index]
+        action="DOCUMENT_FIELDS_CONFIRMED",
+        application_id=int(app_id) if app_id else None,
+        details={"upload_id": upload_id, "aadhaar_discarded": aadhaar_discarded},
+        db_path=_db_path(),
+    )
+
+    safe_upload = {k: v for k, v in confirmed_rec.items() if k != "stored_filename"}
+    return jsonify({
+        "upload": safe_upload,
+        "confirmed_document": clean_docs[0],
+        "aadhaar_discarded": aadhaar_discarded,
+        "application": updated_app,
+    })
+
+
+@app.get("/uploads/<int:upload_id>")
+@app.get("/api/uploads/<int:upload_id>")
+def get_owned_upload_file(upload_id: int) -> Any:
+    """Owner-only access to a kept uploaded file (never public)."""
+    citizen, err_resp = _require_citizen_or_response()
+    if err_resp is not None:
+        return err_resp
+
+    upload_rec = get_uploaded_document_by_id(upload_id, db_path=_db_path())
+    if upload_rec is None:
+        return jsonify({"error": "Upload not found."}), 404
+    if upload_rec["citizen_id"] != citizen["id"]:  # type: ignore[index]
+        if _wants_json_response():
+            return jsonify({"error": "Forbidden: you do not own this upload."}), 403
+        return (
+            render_template(
+                "error.html",
+                title="Access Denied (403)",
+                message="You do not have permission to access another citizen's uploaded document.",
+                citizen=citizen,
+            ),
+            403,
+        )
+
+    if upload_rec["file_deleted"] or not upload_rec["keep_file"]:
+        return jsonify({"error": "Uploaded file was deleted after extraction."}), 404
+
+    target = resolve_safe_upload_path(_upload_dir(), upload_rec["stored_filename"])
+    if target is None or not target.exists():
+        return jsonify({"error": "Uploaded file not found on disk."}), 404
+
+    resp = send_file(
+        target,
+        mimetype=upload_rec["detected_mime"],
+        as_attachment=True,
+        download_name=upload_rec["original_filename"],
+    )
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
+
+@app.delete("/api/uploads/<int:upload_id>")
+def delete_owned_upload(upload_id: int) -> Any:
+    citizen, err_resp = _require_citizen_or_response()
+    if err_resp is not None:
+        return err_resp
+
+    upload_rec = get_uploaded_document_by_id(upload_id, db_path=_db_path())
+    if upload_rec is None:
+        return jsonify({"error": "Upload not found."}), 404
+    if upload_rec["citizen_id"] != citizen["id"]:  # type: ignore[index]
+        return jsonify({"error": "Forbidden: you do not own this upload."}), 403
+
+    delete_upload_file(_upload_dir(), upload_rec["stored_filename"])
+    updated = mark_uploaded_document_deleted(upload_id, citizen["id"], db_path=_db_path())  # type: ignore[index]
+    safe_upload = {k: v for k, v in updated.items() if k != "stored_filename"}
+    return jsonify({"deleted": True, "upload": safe_upload})
+
+
+@app.get("/api/uploads")
+def list_owned_uploads() -> Any:
+    citizen, err_resp = _require_citizen_or_response()
+    if err_resp is not None:
+        return err_resp
+    items = list_uploaded_documents_for_citizen(citizen["id"], db_path=_db_path())  # type: ignore[index]
+    safe_items = [{k: v for k, v in item.items() if k != "stored_filename"} for item in items]
+    return jsonify({"uploads": safe_items})
 
 
 if __name__ == "__main__":
