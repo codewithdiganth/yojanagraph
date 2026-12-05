@@ -1,5 +1,5 @@
 """
-YojanaGraph Backend Server (Flask REST API + Static SPA).
+YojanaGraph Backend Server (Flask REST API + Static SPA + Review & Application Pack).
 
 Run locally:
     python backend/app.py
@@ -7,38 +7,307 @@ Run locally:
 
 from __future__ import annotations
 
+import io
+import json
 import os
 from pathlib import Path
+import secrets
 from typing import Any
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request, send_from_directory
+from flask import (
+    Flask,
+    Response,
+    abort,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    send_file,
+    send_from_directory,
+    session,
+    url_for,
+)
 
 try:
+    from backend.config import Config, is_demo_mode
     from backend.doc_predictor import (
+        DOC_LABELS,
         HAS_RAPIDFUZZ,
         get_demo_presets,
         parse_uploaded_document_in_memory,
         predict_document_mismatches,
     )
     from backend.engine import evaluate_eligibility, load_schemes
+    from backend.models import (
+        DEFAULT_DB_PATH,
+        authenticate_citizen,
+        confirm_and_prepare_application,
+        create_application,
+        create_citizen,
+        get_application_by_id,
+        get_citizen_by_id,
+        get_scheme_by_id,
+        init_db,
+        list_activity_logs,
+        list_applications_for_citizen,
+        log_activity,
+        simulate_demo_submission,
+        update_application,
+    )
+    from backend.office_guidance import enrich_discrepancies_with_office_guidance
+    from backend.pdf_generator import generate_application_pdf_bytes
+    from backend.security import (
+        SensitiveDataError,
+        is_safe_local_redirect,
+        sanitize_documents_for_storage,
+        sanitize_profile_for_storage,
+    )
 except ImportError:  # Allow running directly as `python backend/app.py`
+    from config import Config, is_demo_mode  # type: ignore
     from doc_predictor import (  # type: ignore
+        DOC_LABELS,
         HAS_RAPIDFUZZ,
         get_demo_presets,
         parse_uploaded_document_in_memory,
         predict_document_mismatches,
     )
     from engine import evaluate_eligibility, load_schemes  # type: ignore
+    from models import (  # type: ignore
+        DEFAULT_DB_PATH,
+        authenticate_citizen,
+        confirm_and_prepare_application,
+        create_application,
+        create_citizen,
+        get_application_by_id,
+        get_citizen_by_id,
+        get_scheme_by_id,
+        init_db,
+        list_activity_logs,
+        list_applications_for_citizen,
+        log_activity,
+        simulate_demo_submission,
+        update_application,
+    )
+    from office_guidance import enrich_discrepancies_with_office_guidance  # type: ignore
+    from pdf_generator import generate_application_pdf_bytes  # type: ignore
+    from security import (  # type: ignore
+        SensitiveDataError,
+        is_safe_local_redirect,
+        sanitize_documents_for_storage,
+        sanitize_profile_for_storage,
+    )
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
+TEMPLATE_DIR = BASE_DIR / "templates"
 
 load_dotenv(BASE_DIR / ".env")
 
-app = Flask(__name__, static_folder=str(STATIC_DIR), static_url_path="")
+app = Flask(
+    __name__,
+    static_folder=str(STATIC_DIR),
+    static_url_path="",
+    template_folder=str(TEMPLATE_DIR),
+)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB in-memory cap
+app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
+app.config["DATABASE_PATH"] = os.getenv("YOJANAGRAPH_DB_PATH") or str(DEFAULT_DB_PATH)
+app.config["DEMO_MODE"] = Config.DEMO_MODE
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+_INITIALIZED_DB_PATHS: set[str] = set()
+
+
+def _db_path() -> str:
+    return str(app.config.get("DATABASE_PATH") or DEFAULT_DB_PATH)
+
+
+def _ensure_db_initialized() -> None:
+    path = _db_path()
+    if path not in _INITIALIZED_DB_PATHS or not Path(path).exists():
+        init_db(path)
+        _INITIALIZED_DB_PATHS.add(path)
+
+
+@app.before_request
+def _before_request_init_db() -> None:
+    _ensure_db_initialized()
+
+
+def _current_citizen() -> dict[str, Any] | None:
+    cid = session.get("citizen_id")
+    if not cid:
+        return None
+    citizen = get_citizen_by_id(int(cid), db_path=_db_path())
+    if citizen is None:
+        session.pop("citizen_id", None)
+    return citizen
+
+
+def _wants_json_response() -> bool:
+    return request.path.startswith("/api/") or request.is_json or (
+        request.accept_mimetypes.best == "application/json"
+    )
+
+
+def _require_citizen_or_response() -> tuple[dict[str, Any] | None, Any]:
+    citizen = _current_citizen()
+    if citizen is not None:
+        return citizen, None
+    if _wants_json_response():
+        return None, (jsonify({"error": "Authentication required"}), 401)
+    next_url = request.full_path.rstrip("?") if request.query_string else request.path
+    return None, redirect(url_for("login_page", next=next_url))
+
+
+def _load_owned_application(application_id: int) -> tuple[dict[str, Any] | None, dict[str, Any] | None, Any]:
+    citizen, err_resp = _require_citizen_or_response()
+    if err_resp is not None:
+        return None, None, err_resp
+    app_rec = get_application_by_id(application_id, db_path=_db_path())
+    if app_rec is None:
+        if _wants_json_response():
+            return citizen, None, (jsonify({"error": "Application not found"}), 404)
+        abort(404)
+    if app_rec["citizen_id"] != citizen["id"]:  # type: ignore[index]
+        if _wants_json_response():
+            return citizen, None, (jsonify({"error": "Forbidden: you do not own this application"}), 403)
+        return citizen, None, (
+            render_template(
+                "error.html",
+                title="Access Denied (403)",
+                message="You do not have permission to view or modify another citizen's application.",
+                citizen=citizen,
+            ),
+            403,
+        )
+    return citizen, app_rec, None
+
+
+def _evaluate_application_checks(
+    field_values: dict[str, Any],
+    documents: list[dict[str, Any]],
+    scheme_id: str,
+) -> dict[str, Any]:
+    """Run document mismatch & readiness checks against the profile and selected scheme."""
+    _, all_schemes = load_schemes()
+    catalog_scheme = next((s for s in all_schemes if s["id"] == scheme_id), None)
+    db_scheme = get_scheme_by_id(scheme_id, db_path=_db_path())
+    required_docs: list[str] = []
+    target_schemes: list[dict[str, Any]] = []
+
+    if catalog_scheme:
+        required_docs = list(catalog_scheme.get("required_docs", []))
+        target_schemes = [catalog_scheme]
+    elif db_scheme:
+        required_docs = list(db_scheme.get("required_docs", []))
+        target_schemes = [db_scheme]
+
+    prediction = predict_document_mismatches(
+        profile=field_values,
+        documents=documents,
+        required_docs=required_docs,
+        target_schemes=target_schemes,
+    )
+    prediction["discrepancies"] = enrich_discrepancies_with_office_guidance(
+        prediction.get("discrepancies", [])
+    )
+    return prediction
+
+
+def _build_review_context(
+    citizen: dict[str, Any],
+    app_rec: dict[str, Any],
+    error_message: str = "",
+) -> dict[str, Any]:
+    scheme = get_scheme_by_id(app_rec["scheme_id"], db_path=_db_path()) or {
+        "id": app_rec["scheme_id"],
+        "name": app_rec["scheme_id"],
+        "portal": "",
+        "official_url": "",
+        "application_instructions": [],
+        "status": "Pending Verification",
+        "annual_benefit_inr": 0,
+        "required_docs": [],
+    }
+    checks = dict(app_rec.get("check_results") or {})
+    discrepancies = enrich_discrepancies_with_office_guidance(checks.get("discrepancies") or [])
+    checks["discrepancies"] = discrepancies
+    has_problems = len(discrepancies) > 0 or not bool(checks.get("all_verified", False))
+
+    fv = app_rec.get("field_values") or {}
+    docs = app_rec.get("documents") or []
+    docs_by_type = {str(d.get("doc_type", "")).lower(): d for d in docs}
+    required_docs = scheme.get("required_docs") or []
+
+    checklist_items = []
+    for dk in list(dict.fromkeys([*required_docs, *docs_by_type.keys()])):
+        d = docs_by_type.get(dk)
+        checklist_items.append({
+            "doc_type": dk,
+            "label": DOC_LABELS.get(dk, {}).get("en", dk.replace("_", " ").title()),
+            "required": dk in required_docs,
+            "present": d is not None,
+            "document": d,
+        })
+
+    official_url = str(scheme.get("official_url") or "").strip()
+    scheme_status = str(scheme.get("status") or "").strip()
+    can_open_portal = bool(official_url) and scheme_status.lower() != "pending verification"
+
+    copy_fields = [
+        {"label": "Full Name", "value": str(fv.get("full_name", ""))},
+        {"label": "Father's / Guardian's Name", "value": str(fv.get("father_name", ""))},
+        {"label": "Age", "value": str(fv.get("age", ""))},
+        {"label": "Annual Income (INR)", "value": str(fv.get("annual_income", ""))},
+        {"label": "Gender", "value": str(fv.get("gender", ""))},
+        {"label": "Primary Role", "value": str(fv.get("role", ""))},
+        {"label": "Area Type", "value": str(fv.get("area_type", ""))},
+        {"label": "Selected Scheme", "value": str(scheme.get("name", ""))},
+    ]
+    for d in docs:
+        dlabel = DOC_LABELS.get(str(d.get("doc_type", "")), {}).get("en", str(d.get("doc_type", "Document")))
+        if d.get("name"):
+            copy_fields.append({"label": f"{dlabel} — Name", "value": str(d["name"])})
+        if d.get("dob"):
+            copy_fields.append({"label": f"{dlabel} — DOB", "value": str(d["dob"])})
+        if d.get("issue_date"):
+            copy_fields.append({"label": f"{dlabel} — Issue Date", "value": str(d["issue_date"])})
+        if d.get("valid_until"):
+            copy_fields.append({"label": f"{dlabel} — Valid Until", "value": str(d["valid_until"])})
+
+    logs = list_activity_logs(citizen["id"], application_id=app_rec["id"], db_path=_db_path())
+
+    return {
+        "citizen": citizen,
+        "application": app_rec,
+        "scheme": scheme,
+        "field_values": fv,
+        "documents": docs,
+        "check_results": checks,
+        "discrepancies": discrepancies,
+        "has_problems": has_problems,
+        "checklist_items": checklist_items,
+        "can_open_portal": can_open_portal,
+        "copy_fields": copy_fields,
+        "activity_logs": logs,
+        "doc_labels": DOC_LABELS,
+        "error_message": error_message,
+        "return_to": f"/review/{app_rec['id']}",
+        "demo_mode": is_demo_mode(app.config),
+    }
+
+
+def _has_application_problems(check_results: dict[str, Any] | None) -> bool:
+    checks = check_results or {}
+    discrepancies = checks.get("discrepancies") or []
+    return len(discrepancies) > 0 or not bool(checks.get("all_verified", False))
+
+
+# ---------------- Existing Core Routes ----------------
 
 
 @app.get("/")
@@ -188,7 +457,566 @@ def api_sync_queue() -> Any:
     })
 
 
+# ---------------- Authentication & Consent Routes ----------------
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login_page() -> Any:
+    next_url = request.args.get("next") or request.form.get("next") or "/"
+    safe_next = next_url if is_safe_local_redirect(next_url) else "/"
+    if request.method == "GET":
+        return render_template("login.html", next_url=safe_next, error="")
+
+    username = str(request.form.get("username", "")).strip()
+    password = str(request.form.get("password", ""))
+    citizen = authenticate_citizen(username, password, db_path=_db_path())
+    if citizen is None:
+        return render_template(
+            "login.html",
+            next_url=safe_next,
+            error="Invalid username or password.",
+        ), 401
+    session["citizen_id"] = citizen["id"]
+    return redirect(safe_next)
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register_page() -> Any:
+    next_url = request.args.get("next") or request.form.get("next") or "/"
+    safe_next = next_url if is_safe_local_redirect(next_url) else "/"
+    if request.method == "GET":
+        return render_template("register.html", next_url=safe_next, error="")
+
+    username = str(request.form.get("username", "")).strip()
+    password = str(request.form.get("password", ""))
+    data_consent = request.form.get("data_consent") in ("on", "true", "1", "yes")
+    profile = {
+        "full_name": request.form.get("full_name", "Citizen"),
+        "father_name": request.form.get("father_name", ""),
+        "age": request.form.get("age", 20),
+        "annual_income": request.form.get("annual_income", 120000),
+        "gender": request.form.get("gender", "Male"),
+        "role": request.form.get("role", "student"),
+        "area_type": request.form.get("area_type", "Rural"),
+    }
+    try:
+        citizen = create_citizen(
+            username=username,
+            password=password,
+            profile=profile,
+            data_consent=data_consent,
+            db_path=_db_path(),
+        )
+    except (ValueError, SensitiveDataError) as exc:
+        return render_template(
+            "register.html",
+            next_url=safe_next,
+            error=str(exc),
+        ), 400
+
+    session["citizen_id"] = citizen["id"]
+    return redirect(safe_next)
+
+
+@app.route("/logout", methods=["GET", "POST"])
+def logout_page() -> Any:
+    session.pop("citizen_id", None)
+    return redirect("/")
+
+
+@app.post("/api/auth/register")
+def api_auth_register() -> Any:
+    payload = request.get_json(silent=True) or {}
+    username = str(payload.get("username", "")).strip()
+    password = str(payload.get("password", ""))
+    data_consent = bool(payload.get("data_consent"))
+    profile = payload.get("profile") if isinstance(payload.get("profile"), dict) else {
+        "full_name": payload.get("full_name", "Citizen"),
+        "father_name": payload.get("father_name", ""),
+        "age": payload.get("age", 20),
+        "annual_income": payload.get("annual_income", 120000),
+        "gender": payload.get("gender", "Male"),
+        "role": payload.get("role", "student"),
+        "area_type": payload.get("area_type", "Rural"),
+    }
+    try:
+        citizen = create_citizen(
+            username=username,
+            password=password,
+            profile=profile,
+            data_consent=data_consent,
+            db_path=_db_path(),
+        )
+    except (ValueError, SensitiveDataError) as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    session["citizen_id"] = citizen["id"]
+    return jsonify({"authenticated": True, "citizen": citizen}), 201
+
+
+@app.post("/api/auth/login")
+def api_auth_login() -> Any:
+    payload = request.get_json(silent=True) or {}
+    citizen = authenticate_citizen(
+        username=str(payload.get("username", "")),
+        password=str(payload.get("password", "")),
+        db_path=_db_path(),
+    )
+    if citizen is None:
+        return jsonify({"error": "Invalid username or password."}), 401
+    session["citizen_id"] = citizen["id"]
+    return jsonify({"authenticated": True, "citizen": citizen})
+
+
+@app.post("/api/auth/logout")
+def api_auth_logout() -> Any:
+    session.pop("citizen_id", None)
+    return jsonify({"authenticated": False})
+
+
+@app.get("/api/auth/me")
+def api_auth_me() -> Any:
+    citizen = _current_citizen()
+    if citizen is None:
+        return jsonify({"authenticated": False, "citizen": None})
+    return jsonify({"authenticated": True, "citizen": citizen})
+
+
+# ---------------- Application Lifecycle API Routes ----------------
+
+
+@app.get("/api/applications")
+def api_list_applications() -> Any:
+    citizen, err_resp = _require_citizen_or_response()
+    if err_resp is not None:
+        return err_resp
+    apps = list_applications_for_citizen(citizen["id"], db_path=_db_path())  # type: ignore[index]
+    return jsonify({"applications": apps})
+
+
+@app.post("/api/applications")
+def api_create_application() -> Any:
+    citizen, err_resp = _require_citizen_or_response()
+    if err_resp is not None:
+        return err_resp
+
+    payload = request.get_json(silent=True) or {}
+    scheme_id = str(payload.get("scheme_id", "")).strip()
+    if not scheme_id:
+        return jsonify({"error": "scheme_id is required."}), 400
+
+    raw_profile = payload.get("field_values") or payload.get("profile") or {}
+    raw_docs = payload.get("documents") or []
+    requested_status = str(payload.get("status", "Ready for Review")).strip() or "Ready for Review"
+    if requested_status not in ("Draft", "Ready for Review"):
+        return jsonify({"error": "Initial status must be 'Draft' or 'Ready for Review'."}), 400
+
+    try:
+        clean_profile = sanitize_profile_for_storage(raw_profile)
+        clean_docs = sanitize_documents_for_storage(raw_docs)
+        check_results = _evaluate_application_checks(clean_profile, clean_docs, scheme_id)
+        created = create_application(
+            citizen_id=citizen["id"],  # type: ignore[index]
+            scheme_id=scheme_id,
+            field_values=clean_profile,
+            documents=clean_docs,
+            check_results=check_results,
+            status=requested_status,
+            db_path=_db_path(),
+        )
+    except (ValueError, SensitiveDataError) as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    has_problems = _has_application_problems(created.get("check_results"))
+    next_url = f"/review/{created['id']}" if has_problems else f"/proceed/{created['id']}"
+    return jsonify({
+        "application": created,
+        "has_problems": has_problems,
+        "next_url": next_url,
+        "proceed_url": f"/proceed/{created['id']}",
+        "review_url": f"/review/{created['id']}",
+    }), 201
+
+
+@app.get("/api/applications/<int:application_id>")
+def api_get_application(application_id: int) -> Any:
+    citizen, app_rec, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+    scheme = get_scheme_by_id(app_rec["scheme_id"], db_path=_db_path())  # type: ignore[index]
+    logs = list_activity_logs(citizen["id"], application_id=application_id, db_path=_db_path())  # type: ignore[index]
+    return jsonify({
+        "application": app_rec,
+        "scheme": scheme,
+        "activity_logs": logs,
+    })
+
+
+@app.put("/api/applications/<int:application_id>")
+def api_update_application(application_id: int) -> Any:
+    citizen, app_rec, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+
+    payload = request.get_json(silent=True) or {}
+    new_scheme_id = str(payload.get("scheme_id") or app_rec["scheme_id"]).strip()  # type: ignore[index]
+    raw_profile = payload.get("field_values") or payload.get("profile")
+    raw_docs = payload.get("documents")
+
+    try:
+        clean_profile = (
+            sanitize_profile_for_storage(raw_profile)
+            if raw_profile is not None
+            else app_rec["field_values"]  # type: ignore[index]
+        )
+        clean_docs = (
+            sanitize_documents_for_storage(raw_docs)
+            if raw_docs is not None
+            else app_rec["documents"]  # type: ignore[index]
+        )
+        check_results = _evaluate_application_checks(clean_profile, clean_docs, new_scheme_id)
+        requested_status = str(payload.get("status", "Ready for Review")).strip() or "Ready for Review"
+        if requested_status not in ("Draft", "Ready for Review"):
+            requested_status = "Ready for Review"
+        updated = update_application(
+            application_id=application_id,
+            citizen_id=citizen["id"],  # type: ignore[index]
+            scheme_id=new_scheme_id,
+            field_values=clean_profile,
+            documents=clean_docs,
+            check_results=check_results,
+            status=requested_status,
+            continue_anyway=False,
+            db_path=_db_path(),
+        )
+    except (ValueError, SensitiveDataError) as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    has_problems = _has_application_problems(updated.get("check_results"))
+    next_url = f"/review/{updated['id']}" if has_problems else f"/proceed/{updated['id']}"
+    return jsonify({
+        "application": updated,
+        "has_problems": has_problems,
+        "next_url": next_url,
+        "proceed_url": f"/proceed/{updated['id']}",
+        "review_url": f"/review/{updated['id']}",
+    })
+
+
+# ---------------- Review, Edit-and-Return, Confirm & PDF Routes ----------------
+
+
+@app.get("/review/<int:application_id>")
+def review_application_page(application_id: int) -> Any:
+    citizen, app_rec, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+    ctx = _build_review_context(citizen, app_rec)  # type: ignore[arg-type]
+    return render_template("review.html", **ctx)
+
+
+@app.route("/applications/<int:application_id>/edit", methods=["GET", "POST"])
+def edit_application_step(application_id: int) -> Any:
+    citizen, app_rec, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+
+    step = request.args.get("step") or request.form.get("step") or "personal"
+    field = request.args.get("field") or request.form.get("field") or ""
+    raw_return_to = request.args.get("return_to") or request.form.get("return_to") or f"/review/{application_id}"
+    return_to = raw_return_to if is_safe_local_redirect(raw_return_to) else f"/review/{application_id}"
+
+    if request.method == "GET":
+        _, all_schemes = load_schemes()
+        return render_template(
+            "edit_application.html",
+            citizen=citizen,
+            application=app_rec,
+            step=step,
+            field=field,
+            return_to=return_to,
+            schemes=all_schemes,
+            doc_labels=DOC_LABELS,
+            error="",
+        )
+
+    # POST: apply edits to profile, scheme, or documents, re-run checks, and return to review
+    fv = dict(app_rec["field_values"])  # type: ignore[index]
+    docs = list(app_rec["documents"])  # type: ignore[index]
+    scheme_id = str(app_rec["scheme_id"])  # type: ignore[index]
+
+    if "full_name" in request.form:
+        fv["full_name"] = request.form.get("full_name", fv.get("full_name", ""))
+    if "father_name" in request.form:
+        fv["father_name"] = request.form.get("father_name", fv.get("father_name", ""))
+    if "age" in request.form:
+        fv["age"] = request.form.get("age", fv.get("age", 20))
+    if "annual_income" in request.form:
+        fv["annual_income"] = request.form.get("annual_income", fv.get("annual_income", 0))
+    if "gender" in request.form:
+        fv["gender"] = request.form.get("gender", fv.get("gender", "Male"))
+    if "role" in request.form:
+        fv["role"] = request.form.get("role", fv.get("role", "student"))
+    if "area_type" in request.form:
+        fv["area_type"] = request.form.get("area_type", fv.get("area_type", "Rural"))
+    if "scheme_id" in request.form and request.form.get("scheme_id"):
+        scheme_id = str(request.form.get("scheme_id")).strip()
+
+    if "documents_json" in request.form:
+        try:
+            docs = json.loads(request.form.get("documents_json") or "[]")
+        except json.JSONDecodeError:
+            _, all_schemes = load_schemes()
+            return render_template(
+                "edit_application.html",
+                citizen=citizen,
+                application=app_rec,
+                step=step,
+                field=field,
+                return_to=return_to,
+                schemes=all_schemes,
+                doc_labels=DOC_LABELS,
+                error="Invalid documents JSON format.",
+            ), 400
+    else:
+        # Update indexed document fields if submitted via HTML form
+        doc_count = request.form.get("doc_count")
+        if doc_count is not None:
+            updated_docs = []
+            for idx in range(int(doc_count)):
+                if request.form.get(f"doc_{idx}_remove") == "1":
+                    continue
+                inc_raw = str(request.form.get(f"doc_{idx}_annual_income", "")).strip()
+                updated_docs.append({
+                    "doc_type": request.form.get(f"doc_{idx}_doc_type", "aadhaar"),
+                    "filename": request.form.get(f"doc_{idx}_filename", ""),
+                    "name": request.form.get(f"doc_{idx}_name", ""),
+                    "father_name": request.form.get(f"doc_{idx}_father_name", ""),
+                    "dob": request.form.get(f"doc_{idx}_dob", ""),
+                    "annual_income": float(inc_raw) if inc_raw else None,
+                    "issue_date": request.form.get(f"doc_{idx}_issue_date", ""),
+                    "valid_until": request.form.get(f"doc_{idx}_valid_until", ""),
+                    "extraction_mode": request.form.get(f"doc_{idx}_extraction_mode", "edited"),
+                })
+            docs = updated_docs
+
+    try:
+        clean_profile = sanitize_profile_for_storage(fv)
+        clean_docs = sanitize_documents_for_storage(docs)
+        check_results = _evaluate_application_checks(clean_profile, clean_docs, scheme_id)
+        update_application(
+            application_id=application_id,
+            citizen_id=citizen["id"],  # type: ignore[index]
+            scheme_id=scheme_id,
+            field_values=clean_profile,
+            documents=clean_docs,
+            check_results=check_results,
+            status="Ready for Review",
+            continue_anyway=False,
+            db_path=_db_path(),
+        )
+    except (ValueError, SensitiveDataError) as exc:
+        _, all_schemes = load_schemes()
+        return render_template(
+            "edit_application.html",
+            citizen=citizen,
+            application=app_rec,
+            step=step,
+            field=field,
+            return_to=return_to,
+            schemes=all_schemes,
+            doc_labels=DOC_LABELS,
+            error=str(exc),
+        ), 400
+
+    return redirect(return_to)
+
+
+@app.post("/review/<int:application_id>/confirm")
+def confirm_review_application(application_id: int) -> Any:
+    citizen, app_rec, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+
+    if request.is_json:
+        payload = request.get_json(silent=True) or {}
+        confirm_accurate = bool(payload.get("confirm_accurate"))
+        continue_anyway = bool(payload.get("continue_anyway"))
+    else:
+        confirm_accurate = request.form.get("confirm_accurate") in ("on", "true", "1", "yes")
+        continue_anyway = request.form.get("continue_anyway") in ("on", "true", "1", "yes")
+
+    try:
+        updated = confirm_and_prepare_application(
+            application_id=application_id,
+            citizen_id=citizen["id"],  # type: ignore[index]
+            confirm_accurate=confirm_accurate,
+            continue_anyway=continue_anyway,
+            db_path=_db_path(),
+        )
+    except ValueError as exc:
+        if _wants_json_response():
+            return jsonify({"error": str(exc)}), 400
+        ctx = _build_review_context(citizen, app_rec, error_message=str(exc))  # type: ignore[arg-type]
+        return render_template("review.html", **ctx), 400
+
+    if _wants_json_response():
+        logs = list_activity_logs(citizen["id"], application_id=application_id, db_path=_db_path())  # type: ignore[index]
+        return jsonify({"application": updated, "activity_logs": logs})
+    return redirect(url_for("review_application_page", application_id=application_id))
+
+
+@app.post("/api/applications/<int:application_id>/confirm")
+def api_confirm_application(application_id: int) -> Any:
+    citizen, _, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+    payload = request.get_json(silent=True) or {}
+    confirm_accurate = bool(payload.get("confirm_accurate"))
+    continue_anyway = bool(payload.get("continue_anyway"))
+    try:
+        updated = confirm_and_prepare_application(
+            application_id=application_id,
+            citizen_id=citizen["id"],  # type: ignore[index]
+            confirm_accurate=confirm_accurate,
+            continue_anyway=continue_anyway,
+            db_path=_db_path(),
+        )
+    except ValueError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    logs = list_activity_logs(citizen["id"], application_id=application_id, db_path=_db_path())  # type: ignore[index]
+    return jsonify({"application": updated, "activity_logs": logs})
+
+
+@app.route("/proceed/<int:application_id>", methods=["GET", "POST"])
+def proceed_application_page(application_id: int) -> Any:
+    """
+    Single final Proceed page shown directly when all document checks pass.
+    If any document problem exists and application isn't prepared yet, redirect
+    to /review/<application_id> to enforce the fix/continue-anyway gate.
+    """
+    citizen, app_rec, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+
+    ctx = _build_review_context(citizen, app_rec)  # type: ignore[arg-type]
+    is_ready_pack = app_rec["status"] in ("Prepared for Submission", "Demo Submitted (Simulated)")  # type: ignore[index]
+
+    if request.method == "GET":
+        if ctx["has_problems"] and not is_ready_pack:
+            return redirect(url_for("review_application_page", application_id=application_id))
+        return render_template("proceed.html", **ctx)
+
+    # POST: Proceed -> set status to Confirmed by Student then Prepared for Submission
+    if request.is_json:
+        payload = request.get_json(silent=True) or {}
+        confirm_accurate = bool(payload.get("confirm_accurate"))
+    else:
+        confirm_accurate = request.form.get("confirm_accurate") in ("on", "true", "1", "yes")
+
+    if ctx["has_problems"] and not is_ready_pack:
+        if _wants_json_response():
+            return jsonify({"error": "Fix these before applying"}), 400
+        return redirect(url_for("review_application_page", application_id=application_id))
+
+    try:
+        updated = confirm_and_prepare_application(
+            application_id=application_id,
+            citizen_id=citizen["id"],  # type: ignore[index]
+            confirm_accurate=confirm_accurate,
+            continue_anyway=False,
+            db_path=_db_path(),
+        )
+    except ValueError as exc:
+        if _wants_json_response():
+            return jsonify({"error": str(exc)}), 400
+        ctx = _build_review_context(citizen, app_rec, error_message=str(exc))  # type: ignore[arg-type]
+        return render_template("proceed.html", **ctx), 400
+
+    if _wants_json_response():
+        logs = list_activity_logs(citizen["id"], application_id=application_id, db_path=_db_path())  # type: ignore[index]
+        return jsonify({"application": updated, "activity_logs": logs})
+    return redirect(url_for("proceed_application_page", application_id=application_id))
+
+
+@app.post("/proceed/<int:application_id>/simulate")
+@app.post("/api/applications/<int:application_id>/simulate")
+def simulate_application_submission(application_id: int) -> Any:
+    """DEMO MODE ONLY: simulate submission without contacting any government portal."""
+    citizen, app_rec, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+
+    if not is_demo_mode(app.config):
+        if _wants_json_response():
+            return jsonify({"error": "Demo mode is disabled."}), 403
+        return (
+            render_template(
+                "error.html",
+                title="Demo Mode Disabled (403)",
+                message="Simulated submission is only available when DEMO_MODE=true.",
+                citizen=citizen,
+            ),
+            403,
+        )
+
+    try:
+        updated = simulate_demo_submission(
+            application_id=application_id,
+            citizen_id=citizen["id"],  # type: ignore[index]
+            db_path=_db_path(),
+        )
+    except ValueError as exc:
+        if _wants_json_response():
+            return jsonify({"error": str(exc)}), 400
+        ctx = _build_review_context(citizen, app_rec, error_message=str(exc))  # type: ignore[arg-type]
+        return render_template("proceed.html", **ctx), 400
+
+    if _wants_json_response():
+        logs = list_activity_logs(citizen["id"], application_id=application_id, db_path=_db_path())  # type: ignore[index]
+        return jsonify({"application": updated, "activity_logs": logs})
+    return redirect(url_for("proceed_application_page", application_id=application_id))
+
+
+@app.get("/review/<int:application_id>/pdf")
+@app.get("/proceed/<int:application_id>/pdf")
+@app.get("/api/applications/<int:application_id>/pdf")
+def download_application_pdf(application_id: int) -> Any:
+    citizen, app_rec, err_resp = _load_owned_application(application_id)
+    if err_resp is not None:
+        return err_resp
+    scheme = get_scheme_by_id(app_rec["scheme_id"], db_path=_db_path()) or {  # type: ignore[index]
+        "id": app_rec["scheme_id"],  # type: ignore[index]
+        "name": app_rec["scheme_id"],  # type: ignore[index]
+        "portal": "",
+        "official_url": "",
+        "status": "Pending Verification",
+        "required_docs": [],
+    }
+    pdf_bytes = generate_application_pdf_bytes(
+        app_rec,  # type: ignore[arg-type]
+        scheme,
+        demo_mode=is_demo_mode(app.config),
+    )
+    log_activity(
+        citizen_id=citizen["id"],  # type: ignore[index]
+        action="PDF_GENERATED",
+        application_id=application_id,
+        status_to=app_rec["status"],  # type: ignore[index]
+        details={"bytes": len(pdf_bytes)},
+        db_path=_db_path(),
+    )
+    return send_file(
+        io.BytesIO(pdf_bytes),
+        mimetype="application/pdf",
+        as_attachment=True,
+        download_name=f"yojanagraph_application_{application_id}.pdf",
+    )
+
+
 if __name__ == "__main__":
+    _ensure_db_initialized()
     port = int(os.getenv("PORT", "5050"))
     debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
     app.run(host="127.0.0.1", port=port, debug=debug)

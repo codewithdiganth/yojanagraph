@@ -381,56 +381,20 @@ def parse_uploaded_document_in_memory(
     return {**extracted, "filename": filename, "stored_on_disk": False}
 
 
+try:
+    from backend.office_guidance import get_office_for_issue
+except ImportError:
+    from office_guidance import get_office_for_issue  # type: ignore
+
+
 def _resolve_contact_and_helpline(doc_type: str, issue_kind: str) -> dict[str, str]:
     """Return exact office to contact and verified toll-free helpline (EN + KN) for a mismatch."""
-    dt = (doc_type or "").lower()
-    if dt == "aadhaar":
-        return {
-            "contact": "UIDAI Aadhaar Seva Kendra / Nearest Grama One or Bank Aadhaar Desk",
-            "contact_kn": "ಹತ್ತಿರದ ಆಧಾರ್ ಸೇವಾ ಕೇಂದ್ರ / ಗ್ರಾಮ ಒನ್ ಕೇಂದ್ರ",
-            "helpline": "1947 (UIDAI Toll-Free) · 1902 (Karnataka Citizen Helpline)",
-            "helpline_kn": "1947 (ಆಧಾರ್ ಉಚಿತ ಸಹಾಯವಾಣಿ) · 1902 (ಕರ್ನಾಟಕ ನಾಗರಿಕ ಸಹಾಯವಾಣಿ)",
-        }
-    if dt == "ration_card":
-        return {
-            "contact": "Food & Civil Supplies Inspector / Grama One / Bangalore One",
-            "contact_kn": "ಆಹಾರ ಮತ್ತು ನಾಗರಿಕ ಸರಬರಾಜು ಇಲಾಖೆ / ಗ್ರಾಮ ಒನ್",
-            "helpline": "1967 (Ahara Toll-Free) · 1902 (Karnataka Helpline)",
-            "helpline_kn": "1967 (ಆಹಾರ ಸಹಾಯವಾಣಿ) · 1902 (ಕರ್ನಾಟಕ ಸಹಾಯವಾಣಿ)",
-        }
-    if dt == "labour_card":
-        return {
-            "contact": "Karnataka Labour Dept / KBOCWWB Facilitation Officer",
-            "contact_kn": "ಕರ್ನಾಟಕ ಕಾರ್ಮಿಕ ಇಲಾಖೆ / KBOCWWB ಕಚೇರಿ",
-            "helpline": "155214 (Labour Helpline) · 1902 (Karnataka Helpline)",
-            "helpline_kn": "155214 (ಕಾರ್ಮಿಕ ಸಹಾಯವಾಣಿ) · 1902 (ಕರ್ನಾಟಕ ಸಹಾಯವಾಣಿ)",
-        }
-    if dt == "marks_card":
-        return {
-            "contact": "School Principal / College Scholarship Nodal Officer / University Registrar",
-            "contact_kn": "ಶಾಲಾ/ಕಾಲೇಜು ಪ್ರಾಂಶುಪಾಲರು / ವಿದ್ಯಾರ್ಥಿವೇತನ ನೋಡಲ್ ಅಧಿಕಾರಿ",
-            "helpline": "1902 (Karnataka Helpline) · 1947 (UIDAI Aadhaar)",
-            "helpline_kn": "1902 (ಕರ್ನಾಟಕ ಸಹಾಯವಾಣಿ) · 1947 (ಆಧಾರ್ ಸಹಾಯವಾಣಿ)",
-        }
-    if dt == "bank_passbook":
-        return {
-            "contact": "Home Bank Branch Manager / NPCI-DBT Seeding Counter",
-            "contact_kn": "ಬ್ಯಾಂಕ್ ಶಾಖಾ ವ್ಯವಸ್ಥಾಪಕರು / NPCI-DBT ಕೌಂಟರ್",
-            "helpline": "1902 (Karnataka DBT Desk) · Bank Toll-Free on Passbook",
-            "helpline_kn": "1902 (ಕರ್ನಾಟಕ DBT ವಿಭಾಗ) · ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಸಹಾಯವಾಣಿ",
-        }
-    if dt in ("income_certificate", "caste_certificate", "age_proof") or issue_kind in ("expiry", "income", "missing"):
-        return {
-            "contact": "Tahsildar / Revenue Inspector at Nadakacheri (Atalji Janasnehi Kendra) or Grama One",
-            "contact_kn": "ತಹಶೀಲ್ದಾರ್ / ನಾಡಕಚೇರಿ (ಅಟಲ್‌ಜಿ ಜನಸ್ನೇಹಿ ಕೇಂದ್ರ) ಅಥವಾ ಗ್ರಾಮ ಒನ್",
-            "helpline": "1902 (Karnataka Janaspandana) · 155300 (Citizen Call Center)",
-            "helpline_kn": "1902 (ಜನಸ್ಪಂದನ ಸಹಾಯವಾಣಿ) · 155300 (ನಾಗರಿಕ ಸೇವಾ ಕೇಂದ್ರ)",
-        }
+    guidance = get_office_for_issue(doc_type=doc_type, issue_kind=issue_kind)
     return {
-        "contact": "Nearest Grama One / Karnataka One / Seva Sindhu Facilitation Center",
-        "contact_kn": "ಹತ್ತಿರದ ಗ್ರಾಮ ಒನ್ / ಕರ್ನಾಟಕ ಒನ್ / ಸೇವಾ ಸಿಂಧು ಕೇಂದ್ರ",
-        "helpline": "1902 (Karnataka Citizen Helpline) · 14555 (AB-ArK Health)",
-        "helpline_kn": "1902 (ಕರ್ನಾಟಕ ನಾಗರಿಕ ಸಹಾಯವಾಣಿ) · 14555 (ಆರೋಗ್ಯ ಸಹಾಯವಾಣಿ)",
+        "contact": guidance["office"],
+        "contact_kn": guidance["office_kn"],
+        "helpline": guidance["helpline"],
+        "helpline_kn": guidance["helpline_kn"],
     }
 
 
