@@ -1,0 +1,26 @@
+{
+  "_comment": "FAKE TEST DATA, NOT REAL",
+  "identities": [
+    {
+      "demo_aadhaar_number": "000011112224",
+      "name": "Aarav Demo Student",
+      "father_name": "Kiran Demo",
+      "dob": "2006-05-14",
+      "address": "12 Sample Lane, Fake Village, Bengaluru Rural, Karnataka 560000"
+    },
+    {
+      "demo_aadhaar_number": "000033334446",
+      "name": "Meera Test Citizen",
+      "father_name": "Prakash Test",
+      "dob": "2005-09-22",
+      "address": "45 Mock Road, Test Taluk, Mysuru, Karnataka 570000"
+    },
+    {
+      "demo_aadhaar_number": "000055556664",
+      "name": "Rohan Sample User",
+      "father_name": "Mahesh Sample",
+      "dob": "2004-02-11",
+      "address": "78 Dummy Cross, Demo Town, Dharwad, Karnataka 580000"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}YojanaGraph — Review &amp; Prepare{% endblock %}</title>
+  <link rel="stylesheet" href="/styles.css" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" style="text-decoration:none; color:inherit;">
+        <div class="brand-logo">YG</div>
+        <div>
+          <h1>YojanaGraph <span class="brand-kn">· ಯೋಜನಾಗ್ರಾಫ್</span></h1>
+          <p>Welfare Eligibility Graph &amp; Application Preparation Portal</p>
+        </div>
+      </a>
+      <div class="topbar-controls">
+        {% if citizen %}
+          <span class="pill online">
+            <span class="dot"></span>
+            <span>{{ citizen.full_name }} ({{ citizen.username }})</span>
+          </span>
+          <a href="/documents" class="btn btn-sm btn-glass" style="text-decoration:none;">Your Documents</a>
+          <a href="/" class="btn btn-sm btn-glass" style="text-decoration:none;">Scheme Flow</a>
+          <a href="/logout" class="btn btn-sm btn-glass" style="text-decoration:none;">Log Out</a>
+        {% else %}
+          <a href="/documents" class="btn btn-sm btn-glass" style="text-decoration:none;">Your Documents</a>
+          <a href="/" class="btn btn-sm btn-glass" style="text-decoration:none;">Scheme Flow</a>
+          <a href="/login" class="btn btn-sm btn-glass" style="text-decoration:none;">Sign In</a>
+          <a href="/register" class="btn btn-sm btn-emerald" style="text-decoration:none;">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

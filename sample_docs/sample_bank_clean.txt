@@ -1,0 +1,4 @@
+Document Type: bank_passbook
+Name: Ramesh Kumar
+Father Name: Suresh Gowda
+Issue Date: 2023-08-01

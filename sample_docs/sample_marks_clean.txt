@@ -1,0 +1,5 @@
+Document Type: marks_card
+Name: Ramesh Kumar
+Father Name: Suresh Gowda
+DOB: 2006-05-14
+Issue Date: 2026-05-20

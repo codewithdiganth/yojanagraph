@@ -1,0 +1,501 @@
+{% extends "base.html" %}
+{% block title %}Your documents — YojanaGraph{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header" style="margin-bottom:6px;">
+    <div>
+      <h2 class="card-title" style="font-size:1.3rem;">Your documents</h2>
+      <p class="card-sub">Fill your documents once via OCR upload or manual entry. Later scheme applications reuse only the documents each scheme requires.</p>
+    </div>
+    <a href="/?from=documents" class="btn btn-primary" style="text-decoration:none;">Continue to Scheme Matching →</a>
+  </div>
+  <div class="privacy-bar" style="margin:0;">
+    <span>{{ consent_line }}</span>
+  </div>
+</div>
+
+<!-- Simulated Demo Fetch Section (DEMO_MODE only) -->
+<section id="demo-fetch-section" class="card" style="margin-bottom:16px; border:1.5px solid {{ '#f59e0b' if demo_mode else 'var(--border)' }};">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">
+        {% if demo_mode %}
+          Simulated fetch (demo)
+        {% else %}
+          Automatic Data Fetch
+        {% endif %}
+      </h3>
+      <p class="card-sub">
+        {% if demo_mode %}
+          Uses fake test identities in demo_identities.json only. Full 12-digit numbers are discarded immediately.
+        {% else %}
+          Manual entry and OCR upload are active.
+        {% endif %}
+      </p>
+    </div>
+  </div>
+
+  {% if not demo_mode %}
+    <div id="demo-fetch-disabled-banner" class="discrepancy-item" style="background:#f8fafc; color:var(--muted); margin:0;">
+      {{ demo_fetch_disabled_msg }}
+    </div>
+  {% else %}
+    <div id="simulated-fetch-banner" class="discrepancy-item warning" style="background:#fef3c7; border:1.5px solid #f59e0b; margin-bottom:12px;">
+      <strong>{{ simulated_fetch_banner }}</strong>
+    </div>
+
+    <div id="demo-fetch-step1" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <input id="demo-aadhaar-input" type="text" maxlength="14" placeholder="Enter 12-digit demo number (e.g. 000011112224)" style="padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; min-width:280px;" />
+      <button id="demo-fetch-btn" type="button" class="btn btn-amber">Simulated fetch (demo)</button>
+    </div>
+
+    <div id="demo-fetch-status" style="margin-top:8px; font-size:0.84rem;"></div>
+
+    <div id="demo-fetch-otp-box" style="display:none; margin-top:12px; padding:12px; border-radius:10px; background:#fffbeb; border:1px solid #fcd34d;">
+      <div style="font-weight:700; color:#92400e; margin-bottom:6px;">
+        DEMO OTP (Simulated): <code id="demo-fetch-otp-display" style="font-size:1.05rem;"></code>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input id="demo-fetch-otp-input" type="text" maxlength="6" placeholder="Enter 6-digit DEMO OTP" style="padding:7px 10px; border-radius:8px; border:1px solid #cbd5e1;" />
+        <button id="demo-fetch-verify-btn" type="button" class="btn btn-primary btn-sm">Confirm DEMO OTP &amp; Auto-Fill</button>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<!-- OCR Upload Card (reuses existing OCR pipeline) -->
+<section class="card" style="margin-bottom:16px;">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Upload Document for OCR Extraction</h3>
+      <p class="card-sub">PNG, JPG, JPEG, or PDF (max 5 MB). Extracted fields appear below as "Please check and correct" before saving.</p>
+    </div>
+  </div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+    <select id="vault-ocr-target-type" style="padding:7px 10px; border-radius:8px; border:1px solid #cbd5e1;">
+      <option value="auto">Auto-detect document type</option>
+      <option value="pan">PAN Card</option>
+      <option value="income_certificate">Income Certificate</option>
+      <option value="caste_certificate">Caste Certificate</option>
+      <option value="marks_card">Marks Card</option>
+      <option value="residence_certificate">Residence Certificate</option>
+      <option value="bank_passbook">Bank Details</option>
+      <option value="aadhaar">Aadhaar Card</option>
+    </select>
+    <input id="vault-ocr-file" type="file" accept=".png,.jpg,.jpeg,.pdf" />
+    <button id="vault-ocr-upload-btn" type="button" class="btn btn-primary btn-sm">Extract via OCR</button>
+  </div>
+  <div id="vault-ocr-status" style="margin-top:8px; font-size:0.84rem; color:var(--primary);"></div>
+  <div id="vault-ocr-confirm-box" style="display:none; margin-top:10px;"></div>
+</section>
+
+<!-- 7 Document Forms -->
+<div class="two-col" style="margin-bottom:16px;">
+  <!-- 1. Aadhaar -->
+  <section class="card">
+    <h3 class="card-title" style="margin-bottom:8px;">1. Aadhaar Card</h3>
+    {% set a_doc = docs_by_type.get('aadhaar', {}) %}
+    <form class="vault-doc-form" data-doc-type="aadhaar">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>Aadhaar Number (only last 4 digits kept: {{ a_doc.get('masked_id', 'none saved') }})</label>
+          <input name="aadhaar_number" type="text" placeholder="12 digits (full number discarded after check)" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label>Name on Aadhaar</label>
+          <input id="vault-aadhaar-name" name="name" type="text" value="{{ a_doc.get('name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Father's Name</label>
+          <input id="vault-aadhaar-father" name="father_name" type="text" value="{{ a_doc.get('father_name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>DOB (YYYY-MM-DD)</label>
+          <input id="vault-aadhaar-dob" name="dob" type="text" value="{{ a_doc.get('dob', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Address</label>
+          <input id="vault-aadhaar-address" name="address" type="text" value="{{ a_doc.get('address', '') }}" />
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="vault-save-msg" style="font-size:0.8rem; color:var(--emerald);"></span>
+        <button type="submit" class="btn btn-sm btn-primary">Save Aadhaar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 2. PAN -->
+  <section class="card">
+    <h3 class="card-title" style="margin-bottom:8px;">2. PAN Card</h3>
+    {% set p_doc = docs_by_type.get('pan', {}) %}
+    <form class="vault-doc-form" data-doc-type="pan">
+      <div class="form-grid">
+        <div class="form-field full">
+          <label>PAN Number (encrypted with Fernet; saved: {{ p_doc.get('masked_id', 'none saved') }})</label>
+          <input name="pan_number" type="text" maxlength="10" placeholder="ABCDE1234F" autocomplete="off" />
+        </div>
+        <div class="form-field full">
+          <label>Name on PAN Card</label>
+          <input name="name" type="text" value="{{ p_doc.get('name', '') }}" />
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="vault-save-msg" style="font-size:0.8rem; color:var(--emerald);"></span>
+        <button type="submit" class="btn btn-sm btn-primary">Save PAN</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. Income Certificate -->
+  <section class="card">
+    <h3 class="card-title" style="margin-bottom:8px;">3. Income Certificate</h3>
+    {% set i_doc = docs_by_type.get('income_certificate', {}) %}
+    <form class="vault-doc-form" data-doc-type="income_certificate">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Name</label>
+          <input name="name" type="text" value="{{ i_doc.get('name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Father's Name</label>
+          <input name="father_name" type="text" value="{{ i_doc.get('father_name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Annual Income (₹)</label>
+          <input name="annual_income" type="number" value="{{ i_doc.get('annual_income', '') if i_doc.get('annual_income') is not none else '' }}" />
+        </div>
+        <div class="form-field">
+          <label>Category</label>
+          <input name="category" type="text" value="{{ i_doc.get('category', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Issue Date</label>
+          <input name="issue_date" type="text" value="{{ i_doc.get('issue_date', '') }}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div class="form-field">
+          <label>Expiry / Valid Until</label>
+          <input name="valid_until" type="text" value="{{ i_doc.get('valid_until', '') }}" placeholder="YYYY-MM-DD" />
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="vault-save-msg" style="font-size:0.8rem; color:var(--emerald);"></span>
+        <button type="submit" class="btn btn-sm btn-primary">Save Income Certificate</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 4. Caste Certificate -->
+  <section class="card">
+    <h3 class="card-title" style="margin-bottom:8px;">4. Caste Certificate</h3>
+    {% set c_doc = docs_by_type.get('caste_certificate', {}) %}
+    <form class="vault-doc-form" data-doc-type="caste_certificate">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Name</label>
+          <input name="name" type="text" value="{{ c_doc.get('name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Father's Name</label>
+          <input name="father_name" type="text" value="{{ c_doc.get('father_name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Category</label>
+          <input name="category" type="text" value="{{ c_doc.get('category', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Issue Date</label>
+          <input name="issue_date" type="text" value="{{ c_doc.get('issue_date', '') }}" placeholder="YYYY-MM-DD" />
+        </div>
+        <div class="form-field full">
+          <label>Expiry / Valid Until</label>
+          <input name="valid_until" type="text" value="{{ c_doc.get('valid_until', '') }}" placeholder="YYYY-MM-DD" />
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="vault-save-msg" style="font-size:0.8rem; color:var(--emerald);"></span>
+        <button type="submit" class="btn btn-sm btn-primary">Save Caste Certificate</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 5. Marks Card -->
+  <section class="card">
+    <h3 class="card-title" style="margin-bottom:8px;">5. Marks Card</h3>
+    {% set m_doc = docs_by_type.get('marks_card', {}) %}
+    <form class="vault-doc-form" data-doc-type="marks_card">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Name</label>
+          <input name="name" type="text" value="{{ m_doc.get('name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Father's Name</label>
+          <input name="father_name" type="text" value="{{ m_doc.get('father_name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>DOB (YYYY-MM-DD)</label>
+          <input name="dob" type="text" value="{{ m_doc.get('dob', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Issue Date</label>
+          <input name="issue_date" type="text" value="{{ m_doc.get('issue_date', '') }}" />
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="vault-save-msg" style="font-size:0.8rem; color:var(--emerald);"></span>
+        <button type="submit" class="btn btn-sm btn-primary">Save Marks Card</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 6. Residence Certificate -->
+  <section class="card">
+    <h3 class="card-title" style="margin-bottom:8px;">6. Residence Certificate</h3>
+    {% set r_doc = docs_by_type.get('residence_certificate', {}) %}
+    <form class="vault-doc-form" data-doc-type="residence_certificate">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Name</label>
+          <input name="name" type="text" value="{{ r_doc.get('name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Father's Name</label>
+          <input name="father_name" type="text" value="{{ r_doc.get('father_name', '') }}" />
+        </div>
+        <div class="form-field full">
+          <label>Address</label>
+          <input name="address" type="text" value="{{ r_doc.get('address', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Issue Date</label>
+          <input name="issue_date" type="text" value="{{ r_doc.get('issue_date', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Valid Until</label>
+          <input name="valid_until" type="text" value="{{ r_doc.get('valid_until', '') }}" />
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="vault-save-msg" style="font-size:0.8rem; color:var(--emerald);"></span>
+        <button type="submit" class="btn btn-sm btn-primary">Save Residence Certificate</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 7. Bank Details (last 4 digits only) -->
+  <section class="card">
+    <h3 class="card-title" style="margin-bottom:8px;">7. Bank Details (Last 4 Digits Only)</h3>
+    {% set b_doc = docs_by_type.get('bank_passbook', {}) %}
+    <form class="vault-doc-form" data-doc-type="bank_passbook">
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Account Holder Name</label>
+          <input name="name" type="text" value="{{ b_doc.get('name', '') }}" />
+        </div>
+        <div class="form-field">
+          <label>Account Last 4 Digits Only</label>
+          <input name="bank_last4" type="text" maxlength="4" pattern="[0-9]{4}" placeholder="1234" value="{{ b_doc.get('bank_last4', '') }}" />
+        </div>
+        <div class="form-field full">
+          <label>IFSC Code</label>
+          <input name="ifsc" type="text" value="{{ b_doc.get('ifsc', '') }}" placeholder="SBIN0001234" />
+        </div>
+      </div>
+      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span class="vault-save-msg" style="font-size:0.8rem; color:var(--emerald);"></span>
+        <button type="submit" class="btn btn-sm btn-primary">Save Bank Details</button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    let lastDemoMaskedAadhaar = "";
+    let lastSourceMode = "manual";
+
+    document.querySelectorAll(".vault-doc-form").forEach((form) => {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const docType = form.getAttribute("data-doc-type");
+        const msgEl = form.querySelector(".vault-save-msg");
+        const fd = new FormData(form);
+        const body = { doc_type: docType, source_mode: docType === "aadhaar" ? lastSourceMode : "manual" };
+        fd.forEach((v, k) => {
+          if (k === "annual_income") {
+            body[k] = v ? Number(v) : null;
+          } else {
+            body[k] = String(v).trim();
+          }
+        });
+        if (docType === "aadhaar" && !body.aadhaar_number && lastDemoMaskedAadhaar) {
+          body.masked_id = lastDemoMaskedAadhaar;
+        }
+        const resp = await fetch("/api/profile-documents", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          if (msgEl) {
+            msgEl.style.color = "var(--red)";
+            msgEl.textContent = data.error || "Failed to save.";
+          }
+          return;
+        }
+        if (msgEl) {
+          msgEl.style.color = "var(--emerald)";
+          msgEl.textContent = "Saved to your private profile.";
+        }
+      });
+    });
+
+    const demoBtn = document.getElementById("demo-fetch-btn");
+    const demoVerifyBtn = document.getElementById("demo-fetch-verify-btn");
+    const demoStatus = document.getElementById("demo-fetch-status");
+    const otpBox = document.getElementById("demo-fetch-otp-box");
+
+    if (demoBtn) {
+      demoBtn.addEventListener("click", async () => {
+        const num = document.getElementById("demo-aadhaar-input")?.value?.trim() || "";
+        const resp = await fetch("/api/demo-fetch/request-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ aadhaar_number: num }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          if (demoStatus) {
+            demoStatus.style.color = "var(--red)";
+            demoStatus.textContent = data.error || "Lookup failed.";
+          }
+          if (otpBox) otpBox.style.display = "none";
+          return;
+        }
+        if (demoStatus) {
+          demoStatus.style.color = "#92400e";
+          demoStatus.textContent = `${data.label}: ${data.masked_aadhaar}`;
+        }
+        document.getElementById("demo-fetch-otp-display").textContent = data.demo_otp;
+        if (otpBox) otpBox.style.display = "block";
+      });
+    }
+
+    if (demoVerifyBtn) {
+      demoVerifyBtn.addEventListener("click", async () => {
+        const otp = document.getElementById("demo-fetch-otp-input")?.value?.trim() || "";
+        const resp = await fetch("/api/demo-fetch/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ otp }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          if (demoStatus) {
+            demoStatus.style.color = "var(--red)";
+            demoStatus.textContent = data.error || "OTP verification failed.";
+          }
+          return;
+        }
+        const id = data.identity || {};
+        lastDemoMaskedAadhaar = data.masked_aadhaar || "";
+        lastSourceMode = "simulated_demo_fetch";
+        document.getElementById("vault-aadhaar-name").value = id.name || "";
+        document.getElementById("vault-aadhaar-father").value = id.father_name || "";
+        document.getElementById("vault-aadhaar-dob").value = id.dob || "";
+        document.getElementById("vault-aadhaar-address").value = id.address || "";
+        if (otpBox) otpBox.style.display = "none";
+        if (demoStatus) {
+          demoStatus.style.color = "var(--emerald)";
+          demoStatus.textContent = `${data.banner} Auto-filled editable fields for ${data.masked_aadhaar}. Click Save Aadhaar to store.`;
+        }
+      });
+    }
+
+    // OCR Upload & Confirm inside Your documents
+    const ocrBtn = document.getElementById("vault-ocr-upload-btn");
+    if (ocrBtn) {
+      ocrBtn.addEventListener("click", async () => {
+        const fileInput = document.getElementById("vault-ocr-file");
+        const file = fileInput?.files?.[0];
+        const statusEl = document.getElementById("vault-ocr-status");
+        const box = document.getElementById("vault-ocr-confirm-box");
+        if (!file) {
+          statusEl.textContent = "Please choose a PNG, JPG, JPEG, or PDF file.";
+          return;
+        }
+        const fd = new FormData();
+        fd.append("file", file);
+        const resp = await fetch("/api/uploads/extract", { method: "POST", body: fd });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          statusEl.style.color = "var(--red)";
+          statusEl.textContent = data.error || "OCR extraction failed.";
+          return;
+        }
+        statusEl.style.color = "var(--primary)";
+        statusEl.textContent = "OCR extracted. Please check and correct before saving to your profile.";
+        const fields = data.extraction.fields || {};
+        const targetOverride = document.getElementById("vault-ocr-target-type").value;
+        const ctype = targetOverride !== "auto" ? targetOverride : (fields.certificate_type?.value || "income_certificate");
+        box.style.display = "block";
+        box.innerHTML = `
+          <div class="enquiry-card">
+            <div class="enquiry-grid">
+              <div class="enquiry-field"><label>Please check and correct: Certificate Type</label><input id="vo-type" value="${ctype}" /></div>
+              <div class="enquiry-field"><label>Please check and correct: Name</label><input id="vo-name" value="${fields.name?.value || ""}" /></div>
+              <div class="enquiry-field"><label>Please check and correct: Father's Name</label><input id="vo-father" value="${fields.father_name?.value || ""}" /></div>
+              <div class="enquiry-field"><label>Please check and correct: DOB</label><input id="vo-dob" value="${fields.dob?.value || ""}" /></div>
+              <div class="enquiry-field"><label>Please check and correct: Income Amount</label><input id="vo-income" value="${fields.income_amount?.value || ""}" /></div>
+              <div class="enquiry-field"><label>Please check and correct: Issue Date</label><input id="vo-issue" value="${fields.issue_date?.value || ""}" /></div>
+              <div class="enquiry-field"><label>Please check and correct: Expiry Date</label><input id="vo-expiry" value="${fields.expiry_date?.value || ""}" /></div>
+              <div class="enquiry-field"><label>Please check and correct: Category</label><input id="vo-cat" value="${fields.category?.value || ""}" /></div>
+            </div>
+            <div style="margin-top:10px; text-align:right;">
+              <button id="vo-confirm-save" type="button" class="btn btn-sm btn-primary">Confirm &amp; Save to Your Documents</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("vo-confirm-save").addEventListener("click", async () => {
+          const confResp = await fetch(`/api/uploads/${data.upload.id}/confirm`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              confirmed: true,
+              fields: {
+                certificate_type: document.getElementById("vo-type").value.trim(),
+                name: document.getElementById("vo-name").value.trim(),
+                father_name: document.getElementById("vo-father").value.trim(),
+                dob: document.getElementById("vo-dob").value.trim(),
+                income_amount: document.getElementById("vo-income").value.trim(),
+                issue_date: document.getElementById("vo-issue").value.trim(),
+                expiry_date: document.getElementById("vo-expiry").value.trim(),
+                category: document.getElementById("vo-cat").value.trim(),
+              },
+            }),
+          });
+          const confData = await confResp.json().catch(() => ({}));
+          if (!confResp.ok) {
+            statusEl.style.color = "var(--red)";
+            statusEl.textContent = confData.error || "Could not confirm OCR fields.";
+            return;
+          }
+          const saveResp = await fetch("/api/profile-documents", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...confData.confirmed_document, source_mode: "ocr" }),
+          });
+          if (saveResp.ok) {
+            window.location.reload();
+          }
+        });
+      });
+    }
+  })();
+</script>
+{% endblock %}

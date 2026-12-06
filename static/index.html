@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YojanaGraph — ಯೋಜನಾಗ್ರಾಫ್</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" style="cursor:pointer;" id="brand-home-btn">
+        <div class="brand-logo">YG</div>
+        <div>
+          <h1>YojanaGraph <span class="brand-kn">· ಯೋಜನಾಗ್ರಾಫ್</span></h1>
+          <p data-i18n="brandSubtitle">Welfare Eligibility Graph &amp; Rejection-Risk Predictor</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="network-pill" class="pill online">
+          <span class="dot"></span>
+          <span id="network-text">Online</span>
+        </span>
+        <button id="sim-offline-btn" class="btn btn-sm btn-glass" type="button">Simulate Offline</button>
+        <button id="lang-toggle-btn" class="btn btn-sm btn-emerald" type="button">ಕನ್ನಡ / EN</button>
+        <button id="jump-queue-tab" class="pill" type="button" style="cursor:pointer;">
+          <span data-i18n="queueCount">Offline Queue</span>: <strong id="queue-badge">0</strong>
+        </button>
+        <a href="/documents" class="btn btn-sm btn-glass" style="text-decoration:none;">Your Documents</a>
+        <button id="auth-status-btn" class="btn btn-sm btn-glass" type="button">Sign In / Profile</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step Progress Breadcrumb -->
+    <nav class="stepper-bar" aria-label="Application Steps">
+      <button id="step-pill-1" class="step-pill active" data-goto-screen="screen-welcome" type="button">
+        <span data-i18n="stepLang">1. Choose Language</span>
+      </button>
+      <button id="step-pill-2" class="step-pill" data-goto-screen="screen-intake" type="button">
+        <span data-i18n="stepIntake">2. Personal Info &amp; Documents</span>
+      </button>
+      <button id="step-pill-3" class="step-pill" data-goto-screen="screen-results" type="button">
+        <span id="step-3-label" data-i18n="stepResultsLocked">3. Schemes (Verify Docs First)</span>
+      </button>
+      <span id="step-pill-4" class="step-pill" style="cursor:default;">
+        <span>4. Review &amp; Confirm</span>
+      </span>
+    </nav>
+
+    <div id="edit-return-banner" class="edit-return-banner" style="display:none;">
+      <div>
+        <strong>Editing Application #<span id="edit-return-app-id"></span></strong>
+        <span style="font-size:0.84rem; color:var(--muted); margin-left:6px;">Make your changes below, then save to return to your Review page.</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="save-return-review-btn" class="btn btn-primary btn-sm" type="button">Save Changes &amp; Return to Review →</button>
+        <a id="cancel-return-review-link" href="/" class="btn btn-sm" style="text-decoration:none;">Cancel</a>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: Welcome + Language Selection -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-hero">
+        <div class="welcome-banner">
+          <div class="welcome-logo">YG</div>
+          <h2>YojanaGraph · ಯೋಜನಾಗ್ರಾಫ್</h2>
+          <p data-i18n="welcomeTagline">
+            Discover Central &amp; Karnataka welfare schemes, resolve conflicts, and verify documents before applying.
+          </p>
+        </div>
+        <div class="welcome-body">
+          <div style="font-weight:800; font-size:1rem; color:var(--text);" data-i18n="chooseLangPrompt">
+            Choose Your Preferred Language / ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+          </div>
+
+          <div class="lang-grid">
+            <button id="pick-lang-en" class="lang-card selected" type="button">
+              <div class="lang-card-title">English</div>
+              <div class="lang-card-sub">Proceed in English</div>
+            </button>
+            <button id="pick-lang-kn" class="lang-card" type="button">
+              <div class="lang-card-title">ಕನ್ನಡ (Kannada)</div>
+              <div class="lang-card-sub">ಕನ್ನಡದಲ್ಲಿ ಮುಂದುವರಿಯಿರಿ</div>
+            </button>
+          </div>
+
+          <div class="privacy-bar" style="text-align:left; margin-bottom:18px;">
+            <div data-i18n="privacyBanner">
+              Privacy-First Demo: Synthetic/mock documents only. Processed strictly in memory — zero raw images or PDFs are saved to disk or external databases.
+            </div>
+            <label class="consent-label">
+              <input id="privacy-consent" type="checkbox" checked />
+              <span data-i18n="consentLabel">I confirm this is synthetic/mock data and consent to in-memory eligibility &amp; mismatch checking.</span>
+            </label>
+          </div>
+
+          <button id="enter-portal-btn" class="btn btn-primary" style="padding:12px 26px; font-size:0.98rem;" type="button" data-i18n="enterPortalBtn">
+            Continue to Personal Details &amp; Documents →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Systematic Personal Info + Document Upload Page -->
+    <section id="screen-intake" class="screen">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header" style="margin-bottom:4px;">
+          <div>
+            <h2 class="card-title" style="font-size:1.2rem;" data-i18n="intakePageTitle">
+              Step 2: Enter Personal Details &amp; Upload Documents
+            </h2>
+            <p class="card-sub" data-i18n="intakePageSub">
+              Fill your basic profile on the left and upload Aadhaar, Income, Caste, or Marks Card on the right to verify everything in one go.
+            </p>
+          </div>
+          <button id="back-to-lang-btn" class="btn btn-sm" type="button" data-i18n="backToLangBtn">← Change Language</button>
+        </div>
+      </div>
+
+      <div class="intake-two-col">
+        <!-- Left: Personal Details -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" data-i18n="step1Title">Personal Information</h3>
+              <p class="card-sub" data-i18n="step1Sub">Simple inputs to map Central + Karnataka schemes.</p>
+            </div>
+          </div>
+
+          <div style="font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:6px;" data-i18n="presetsLabel">
+            Quick Life-Event Presets:
+          </div>
+          <div class="preset-row">
+            <button class="btn btn-sm preset-btn active-preset" data-preset="student" type="button" data-i18n="presetStudent">Student</button>
+            <button class="btn btn-sm preset-btn" data-preset="senior" type="button" data-i18n="presetSenior">Senior Citizen</button>
+            <button class="btn btn-sm preset-btn" data-preset="worker" type="button" data-i18n="presetWorker">Worker</button>
+            <button class="btn btn-sm preset-btn" data-preset="household" type="button" data-i18n="presetHousehold">Woman Head</button>
+            <button class="btn btn-sm preset-btn" data-preset="farmer" type="button" data-i18n="presetFarmer">Farmer</button>
+            <button class="btn btn-sm preset-btn" data-preset="entrepreneur" type="button" data-i18n="presetEntrepreneur">Business</button>
+          </div>
+
+          <form id="intake-form" class="form-grid">
+            <div class="form-field full">
+              <label for="full_name" data-i18n="fullName">Full Name (as on Aadhaar)</label>
+              <input id="full_name" type="text" value="Ramesh Kumar" required />
+            </div>
+            <div class="form-field full">
+              <label for="father_name" data-i18n="fatherName">Father's / Guardian's Name</label>
+              <input id="father_name" type="text" value="Suresh Gowda" />
+            </div>
+            <div class="form-field">
+              <label for="age" data-i18n="age">Age (Years)</label>
+              <input id="age" type="number" min="0" max="115" value="20" required />
+            </div>
+            <div class="form-field">
+              <label for="annual_income" data-i18n="annualIncome">Annual Income (₹)</label>
+              <input id="annual_income" type="number" min="0" step="1000" value="140000" required />
+            </div>
+            <div class="form-field">
+              <label for="gender" data-i18n="gender">Gender</label>
+              <select id="gender">
+                <option value="Male" data-i18n="genderMale">Male</option>
+                <option value="Female" data-i18n="genderFemale">Female</option>
+                <option value="Other" data-i18n="genderOther">Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="area_type" data-i18n="areaType">Area Type</label>
+              <select id="area_type">
+                <option value="Rural" data-i18n="areaRural">Rural</option>
+                <option value="Urban" data-i18n="areaUrban">Urban</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="role" data-i18n="role">Primary Citizen Role</label>
+              <select id="role">
+                <option value="student" data-i18n="roleStudent">Student</option>
+                <option value="senior_citizen" data-i18n="roleSenior">Senior Citizen</option>
+                <option value="daily_wage_worker" data-i18n="roleWorker">Daily-Wage Worker</option>
+                <option value="household" data-i18n="roleHousehold">Household Member</option>
+                <option value="woman_head" data-i18n="roleWomanHead">Woman Head of Household</option>
+                <option value="farmer" data-i18n="roleFarmer">Farmer / Agriculture</option>
+                <option value="entrepreneur" data-i18n="roleEntrepreneur">Entrepreneur / Self-Employed</option>
+                <option value="unemployed_graduate" data-i18n="roleGrad">Recent Unemployed Graduate</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <div class="privacy-bar" style="margin:6px 0 0;">
+                <span style="font-size:0.78rem;">Data Consent: We store only your entered profile metadata, document names/dates, and check results — never Aadhaar numbers, plaintext passwords, OTPs, or bank account numbers.</span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Upload Documents Along With Personal Details -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" data-i18n="docTitle">Upload &amp; Enquire Official Documents</h3>
+              <p class="card-sub" data-i18n="docSub">Upload Aadhaar, Income, Caste, or Marks Card to verify Name, Father's Name, DOB &amp; Income.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button id="load-clean-btn" class="btn btn-emerald btn-sm" type="button" data-i18n="loadCleanBtn">Clean Sample</button>
+              <button id="load-mismatch-btn" class="btn btn-amber btn-sm" type="button" data-i18n="loadMismatchBtn">Mismatch Sample</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+            <label for="upload-doc-type" style="font-size:0.78rem; font-weight:700; color:var(--muted);" data-i18n="uploadTypeLabel">Document Type:</label>
+            <select id="upload-doc-type" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.83rem;">
+              <option value="auto" data-i18n="autoDetectOpt">Auto-Detect from Document</option>
+              <option value="aadhaar">Aadhaar Card</option>
+              <option value="income_certificate">Income Certificate</option>
+              <option value="caste_certificate">Caste Certificate</option>
+              <option value="marks_card">Marks Card / Study Certificate</option>
+              <option value="ration_card">Ration Card</option>
+              <option value="bank_passbook">Bank Passbook</option>
+              <option value="labour_card">Labour Card</option>
+              <option value="age_proof">Age / Birth Proof</option>
+            </select>
+            <button id="add-manual-doc-btn" class="btn btn-sm" type="button" data-i18n="addDocBtn">+ Add Manual Doc</button>
+          </div>
+
+          <div id="drop-zone" class="drop-zone">
+            <div style="font-weight:700; color:var(--primary-dark); font-size:0.91rem;" data-i18n="dropTitle">
+              📄 Drop or Click to Upload Official Document
+            </div>
+            <div style="font-size:0.77rem; color:var(--muted); margin-top:4px;" data-i18n="dropSub">
+              Supports PNG, JPG, JPEG, PDF (max 5 MB) · OCR checks eng+kan &amp; discards Aadhaar/bank/OTP numbers
+            </div>
+            <input id="doc-file-input" type="file" accept=".png,.jpg,.jpeg,.pdf,.txt,.json" style="display:none;" multiple />
+          </div>
+          <label class="consent-label" style="font-size:0.78rem; margin-bottom:8px;">
+            <input id="keep-uploaded-file" type="checkbox" />
+            <span>Keep uploaded file privately in my account (unchecked = deleted immediately after OCR extraction)</span>
+          </label>
+          <div id="upload-status" style="font-size:0.8rem; color:var(--primary); font-weight:600; margin-bottom:8px;"></div>
+
+          <div id="ocr-review-box" style="display:none; margin-bottom:12px;"></div>
+          <div id="doc-enquiry-card" style="display:none;"></div>
+
+          <div id="manual-doc-form" style="display:none; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--surface-alt); margin-bottom:12px;">
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Doc Type</label>
+                <select id="m-doc-type">
+                  <option value="aadhaar">Aadhaar Card</option>
+                  <option value="income_certificate">Income Certificate</option>
+                  <option value="caste_certificate">Caste Certificate</option>
+                  <option value="marks_card">Marks Card</option>
+                  <option value="ration_card">Ration Card</option>
+                  <option value="bank_passbook">Bank Passbook</option>
+                  <option value="labour_card">Labour Card</option>
+                  <option value="age_proof">Age Proof</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Name on Document</label>
+                <input id="m-doc-name" type="text" placeholder="e.g., Ramesh K" />
+              </div>
+              <div class="form-field">
+                <label>Father's Name on Doc</label>
+                <input id="m-doc-father" type="text" placeholder="e.g., Suresh Gowda" />
+              </div>
+              <div class="form-field">
+                <label>DOB (YYYY-MM-DD)</label>
+                <input id="m-doc-dob" type="text" placeholder="2006-05-14" />
+              </div>
+              <div class="form-field">
+                <label>Annual Income (₹)</label>
+                <input id="m-doc-income" type="number" placeholder="140000" />
+              </div>
+              <div class="form-field">
+                <label>Valid Until (YYYY-MM-DD)</label>
+                <input id="m-doc-valid" type="text" placeholder="2028-12-31" />
+              </div>
+              <div class="form-field full" style="align-items:flex-end;">
+                <button id="confirm-manual-doc-btn" class="btn btn-primary btn-sm" type="button">Add to Memory</button>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin:8px 0 6px; font-size:0.84rem; color:var(--muted);" data-i18n="docsHeldTitle">
+            Documents in Memory (Not Saved to Disk)
+          </h4>
+          <div id="docs-list" class="doc-list"></div>
+
+          <div id="intake-mismatch-preview" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="card intake-footer">
+        <button id="save-queue-btn" class="btn btn-emerald" type="button" data-i18n="saveQueueBtn">Save Offline</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="review-draft-btn" class="btn btn-amber" type="button">
+            Save Draft &amp; Review Application →
+          </button>
+          <button id="submit-all-btn" class="btn btn-primary" style="padding:12px 24px; font-size:0.95rem;" type="button" data-i18n="submitAllBtn">
+            Verify Documents &amp; Discover Eligible Schemes →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Results Hub (KPIs + Nested Tabs) -->
+    <section id="screen-results" class="screen">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <div id="active-citizen-summary" style="font-size:0.88rem; font-weight:700; color:var(--text);"></div>
+        <button id="edit-intake-btn" class="btn btn-sm" type="button" data-i18n="editIntakeBtn">← Edit Details / Upload Docs</button>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiEligible">Eligible Schemes</div>
+          <div id="kpi-eligible" class="kpi-value primary">0</div>
+        </div>
+        <div class="kpi-card kpi-emerald">
+          <div class="kpi-label" data-i18n="kpiBenefit">Optimal Annual Benefit</div>
+          <div id="kpi-benefit" class="kpi-value emerald">₹0</div>
+        </div>
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-label" data-i18n="kpiConflicts">Conflicts Resolved</div>
+          <div id="kpi-conflicts" class="kpi-value amber">0</div>
+        </div>
+        <div class="kpi-card kpi-indigo">
+          <div class="kpi-label" data-i18n="kpiReadiness">Document Readiness</div>
+          <div id="kpi-readiness" class="kpi-value">--%</div>
+        </div>
+      </section>
+
+      <nav class="hub-nav" aria-label="Results Sections">
+        <button class="hub-tab active" data-tab="tab-schemes" type="button">
+          ✅ <span data-i18n="tabSchemes">Eligible Schemes</span>
+          <span id="tab-count-eligible" class="tab-count">0</span>
+        </button>
+        <button class="hub-tab" data-tab="tab-graph" type="button">
+          🕸️ <span data-i18n="tabGraph">Knowledge Graph</span>
+        </button>
+        <button class="hub-tab" data-tab="tab-verify" type="button">
+          📄 <span data-i18n="tabVerify">Verification Report</span>
+          <span id="tab-badge-ready" class="tab-count">--%</span>
+        </button>
+        <button class="hub-tab" data-tab="tab-ineligible" type="button">
+          🧭 <span data-i18n="tabIneligible">Not Eligible Guide</span>
+          <span id="tab-count-ineligible" class="tab-count">0</span>
+        </button>
+        <button class="hub-tab" data-tab="tab-queue" type="button">
+          📡 <span data-i18n="tabQueue">Offline Queue</span>
+          <span id="tab-count-queue" class="tab-count">0</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1 (Default on Results): Eligible Schemes + Direct Official Portal Links -->
+      <div id="tab-schemes" class="tab-pane active">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="schemesListTitle">Eligible Schemes &amp; Direct Official Portals</h2>
+              <p class="card-sub" data-i18n="schemesListSub">Check documents to carry, listen aloud, share with family, or open the official government website.</p>
+            </div>
+            <button class="btn btn-sm btn-primary" data-goto-tab="tab-verify" type="button" data-i18n="viewReportBtn">View Verification Report →</button>
+          </div>
+
+          <div class="subtab-bar">
+            <div class="subtab-pills">
+              <button class="subtab-btn active" data-subfilter="OPTIMAL" type="button">⭐ <span data-i18n="subOptimal">Optimal Picks</span> (<span id="cnt-optimal">0</span>)</button>
+              <button class="subtab-btn" data-subfilter="CONFLICT" type="button">⚠️ <span data-i18n="subConflict">Conflict Alternatives</span> (<span id="cnt-conflict">0</span>)</button>
+              <button class="subtab-btn" data-subfilter="ALL" type="button">📋 <span data-i18n="subAll">All Eligible</span> (<span id="cnt-all">0</span>)</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="scheme-search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search scheme..." style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.8rem;" />
+              <select id="scheme-category-filter" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.8rem;">
+                <option value="ALL">All Categories</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="schemes-container" class="scheme-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Knowledge Graph & Conflicts -->
+      <div id="tab-graph" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="graphTitle">Eligibility &amp; Conflict Knowledge Graph</h2>
+              <p class="card-sub" data-i18n="graphSub">Green = Optimal non-conflicting bundle · Amber = Conflicting alternative · Red dashed = Mutual exclusion</p>
+            </div>
+            <button class="btn btn-sm btn-emerald" data-goto-tab="tab-schemes" type="button" data-i18n="browseAllSchemesBtn">Browse Available Schemes →</button>
+          </div>
+
+          <div class="graph-wrap">
+            <svg id="knowledge-graph" role="img" aria-label="Eligibility Knowledge Graph"></svg>
+          </div>
+
+          <div id="graph-legend" class="legend-bar">
+            <span class="legend-chip"><strong style="color:#1d4ed8;">● Blue:</strong> <span data-i18n="legCitizen">Citizen Profile</span></span>
+            <span class="legend-chip"><strong style="color:#059669;">▬ Green:</strong> <span data-i18n="legOptimal">Optimal Pick (Max Benefit, No Conflict)</span></span>
+            <span class="legend-chip"><strong style="color:#d97706;">┅ Amber:</strong> <span data-i18n="legAlt">Eligible Alternative (Skipped due to Conflict)</span></span>
+            <span class="legend-chip"><strong style="color:#dc2626;">-!- Red Dashed:</strong> <span data-i18n="legConflict">Mutually Exclusive (Cannot Claim Both)</span></span>
+          </div>
+
+          <div id="graph-inspector" class="inspector-box" data-i18n="inspectorEmpty">
+            Click any scheme node or red conflict edge on the graph to inspect rules, required docs, and direct official links.
+          </div>
+
+          <div style="margin-top:14px;">
+            <h3 style="margin:0 0 8px; font-size:0.92rem;" data-i18n="conflictsTitle">Mutual-Exclusion Conflict Alerts</h3>
+            <div id="conflicts-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Document Verification Report -->
+      <div id="tab-verify" class="tab-pane">
+        <section id="doc-predictor-section" class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="readinessTitle">Document Verification Report &amp; Readiness Score</h2>
+              <p class="card-sub">Cross-check of Name, Father's Name, DOB, Annual Income, Expiry &amp; Required Docs.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="run-mismatch-btn" class="btn btn-primary btn-sm" type="button" data-i18n="runCheckBtn">Re-Verify Documents</button>
+              <button class="btn btn-sm" id="add-more-docs-btn" type="button" data-i18n="uploadMoreDocsBtn">+ Upload More Docs</button>
+              <button class="btn btn-sm btn-emerald" data-goto-tab="tab-schemes" type="button" data-i18n="browseAllSchemesBtn">Browse Available Schemes →</button>
+            </div>
+          </div>
+
+          <div class="score-ring">
+            <div id="readiness-circle" class="score-circle" style="background:#64748b;">--%</div>
+            <div>
+              <div style="font-size:0.78rem; color:var(--muted); font-weight:700;" data-i18n="readinessTitle">Application Readiness Score</div>
+              <div id="readiness-status" style="font-size:1.05rem; font-weight:800;">Upload or load a sample to verify</div>
+              <div id="readiness-meta" style="font-size:0.76rem; color:var(--muted);"></div>
+            </div>
+          </div>
+
+          <div id="apply-gate-box" style="margin-bottom:14px;"></div>
+
+          <div class="two-col">
+            <div>
+              <h4 style="margin:4px 0 8px; font-size:0.9rem;" data-i18n="discrepanciesTitle">Detected Discrepancies</h4>
+              <div id="discrepancies-list"></div>
+            </div>
+            <div>
+              <h4 style="margin:4px 0 8px; font-size:0.9rem;" data-i18n="checklistTitle">Fix-Before-Applying Checklist</h4>
+              <div id="checklist-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 4: Not Eligible Schemes + Guidance & Who to Contact -->
+      <div id="tab-ineligible" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="ineligibleTitle">Other Schemes (Not Eligible Yet) — Guidance &amp; Contacts</h2>
+              <p class="card-sub" data-i18n="ineligibleSub">Why you did not qualify yet, what steps you can take, and which office to contact.</p>
+            </div>
+          </div>
+          <div id="ineligible-container"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Rural Volunteer Offline Queue -->
+      <div id="tab-queue" class="tab-pane">
+        <section id="offline-queue-section" class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="queueTitle">Rural Volunteer Offline Queue</h2>
+              <p class="card-sub" data-i18n="queueSub">Works without internet via IndexedDB/localStorage. Syncs automatically when connectivity returns.</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button id="sync-now-btn" class="btn btn-primary btn-sm" type="button" data-i18n="syncNowBtn">Sync Queued Profiles</button>
+              <button id="clear-synced-btn" class="btn btn-sm" type="button" data-i18n="clearSyncedBtn">Clear Synced</button>
+            </div>
+          </div>
+          <div id="queue-container"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sign In / Register Modal for saving Application linked to Citizen -->
+  <div id="auth-modal" class="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="auth-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="auth-modal-title" style="margin:0; font-size:1.1rem;">Sign In or Create Profile to Review</h3>
+        <button id="auth-modal-close" type="button" class="btn btn-sm">✕</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.82rem; color:var(--muted);">
+        Your already-entered profile and document metadata will be reused automatically.
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button id="auth-tab-login" type="button" class="btn btn-sm btn-primary">Sign In</button>
+        <button id="auth-tab-register" type="button" class="btn btn-sm">Create Profile</button>
+      </div>
+      <div id="auth-modal-error" class="discrepancy-item critical" style="display:none; margin-bottom:10px;"></div>
+      <form id="auth-modal-form">
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div class="form-field">
+            <label for="auth-username">Username / Email</label>
+            <input id="auth-username" type="text" required autocomplete="username" />
+          </div>
+          <div class="form-field">
+            <label for="auth-password">Password</label>
+            <input id="auth-password" type="password" required minlength="4" autocomplete="current-password" />
+          </div>
+          <div id="auth-consent-wrap" style="display:none;">
+            <div class="privacy-bar" style="margin:4px 0;">
+              <label class="consent-label" style="font-size:0.79rem;">
+                <input id="modal-data-consent" type="checkbox" />
+                <span>I consent to YojanaGraph storing my profile details, document metadata, and check results (excluding Aadhaar numbers, passwords, OTPs, and bank account numbers) to prepare my application summary.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+          <button id="auth-submit-btn" type="submit" class="btn btn-primary">Continue →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

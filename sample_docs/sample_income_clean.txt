@@ -1,0 +1,6 @@
+Document Type: income_certificate
+Name: Ramesh Kumar
+Father Name: Suresh Gowda
+Annual Income: Rs. 1,40,000
+Issue Date: 2026-01-15
+Valid Until: 2028-12-31

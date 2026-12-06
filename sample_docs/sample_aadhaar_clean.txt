@@ -1,0 +1,6 @@
+Document Type: aadhaar
+Name: Ramesh Kumar
+Father Name: Suresh Gowda
+DOB: 2006-05-14
+Issue Date: 2020-01-10
+Note: Synthetic demo Aadhaar record (no real PII)

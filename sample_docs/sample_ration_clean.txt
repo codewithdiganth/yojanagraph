@@ -1,0 +1,5 @@
+Document Type: ration_card
+Name: Ramesh Kumar
+Father Name: Suresh Gowda
+Annual Income: Rs. 1,40,000
+Issue Date: 2021-04-12

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Edit Application #{{ application.id }} — YojanaGraph{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:820px; margin:20px auto;">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Edit Application #{{ application.id }}</h2>
+      <p class="card-sub">Update your details and save to re-verify documents and return to the review page.</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="/?app_id={{ application.id }}&step={{ 'results' if step == 'scheme' else 'intake' }}&field={{ field | urlencode }}&return_to={{ return_to | urlencode }}"
+         class="btn btn-sm btn-emerald" style="text-decoration:none;">
+        Open in Interactive Flow
+      </a>
+      <a href="{{ return_to }}" class="btn btn-sm" style="text-decoration:none;">← Back to Review</a>
+    </div>
+  </div>
+
+  {% if error %}
+    <div class="discrepancy-item critical" style="margin-bottom:14px;">
+      <strong>{{ error }}</strong>
+    </div>
+  {% endif %}
+
+  <form method="post" action="/applications/{{ application.id }}/edit">
+    <input type="hidden" name="step" value="{{ step }}" />
+    <input type="hidden" name="field" value="{{ field }}" />
+    <input type="hidden" name="return_to" value="{{ return_to }}" />
+
+    <h3 style="font-size:0.96rem; margin:8px 0;">Personal Details</h3>
+    <div class="form-grid" style="margin-bottom:16px;">
+      <div class="form-field {% if field == 'full_name' %}highlight-field{% endif %}">
+        <label for="full_name">Full Name</label>
+        <input id="full_name" name="full_name" type="text" required value="{{ application.field_values.full_name or '' }}" {% if field == 'full_name' %}autofocus{% endif %} />
+      </div>
+      <div class="form-field {% if field == 'father_name' %}highlight-field{% endif %}">
+        <label for="father_name">Father's / Guardian's Name</label>
+        <input id="father_name" name="father_name" type="text" value="{{ application.field_values.father_name or '' }}" {% if field == 'father_name' %}autofocus{% endif %} />
+      </div>
+      <div class="form-field {% if field == 'age' %}highlight-field{% endif %}">
+        <label for="age">Age (Years)</label>
+        <input id="age" name="age" type="number" min="0" max="115" required value="{{ application.field_values.age or 20 }}" {% if field == 'age' %}autofocus{% endif %} />
+      </div>
+      <div class="form-field {% if field == 'annual_income' %}highlight-field{% endif %}">
+        <label for="annual_income">Annual Income (₹)</label>
+        <input id="annual_income" name="annual_income" type="number" min="0" step="1000" required value="{{ application.field_values.annual_income or 0 }}" {% if field == 'annual_income' %}autofocus{% endif %} />
+      </div>
+      <div class="form-field">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          {% for opt in ['Male', 'Female', 'Other', 'All'] %}
+            <option value="{{ opt }}" {% if application.field_values.gender == opt %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="area_type">Area Type</label>
+        <select id="area_type" name="area_type">
+          {% for opt in ['Rural', 'Urban'] %}
+            <option value="{{ opt }}" {% if application.field_values.area_type == opt %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field full">
+        <label for="role">Primary Citizen Role</label>
+        <select id="role" name="role">
+          {% for val, lbl in [
+            ('student', 'Student'),
+            ('senior_citizen', 'Senior Citizen'),
+            ('daily_wage_worker', 'Daily-Wage Worker'),
+            ('household', 'Household Member'),
+            ('woman_head', 'Woman Head of Household'),
+            ('farmer', 'Farmer / Agriculture'),
+            ('entrepreneur', 'Entrepreneur / Self-Employed'),
+            ('unemployed_graduate', 'Recent Unemployed Graduate')
+          ] %}
+            <option value="{{ val }}" {% if application.field_values.role == val %}selected{% endif %}>{{ lbl }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <h3 style="font-size:0.96rem; margin:12px 0 8px;">Scheme Selected</h3>
+    <div class="form-field full" style="margin-bottom:16px;">
+      <label for="scheme_id">Scheme</label>
+      <select id="scheme_id" name="scheme_id">
+        {% for s in schemes %}
+          <option value="{{ s.id }}" {% if application.scheme_id == s.id %}selected{% endif %}>
+            {{ s.name }} ({{ s.level }} · ₹{{ "{:,}".format(s.annual_benefit_inr or 0) }}/yr)
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <h3 style="font-size:0.96rem; margin:12px 0 8px;">Document Details (Metadata Only)</h3>
+    <input type="hidden" name="doc_count" value="{{ application.documents | length }}" />
+    {% if application.documents %}
+      {% for doc in application.documents %}
+        <div class="enquiry-card" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong>{{ doc_labels.get(doc.doc_type, {}).get('en', doc.doc_type) }}</strong>
+            <label style="font-size:0.78rem; color:var(--red); cursor:pointer;">
+              <input type="checkbox" name="doc_{{ loop.index0 }}_remove" value="1" /> Remove
+            </label>
+          </div>
+          <input type="hidden" name="doc_{{ loop.index0 }}_extraction_mode" value="{{ doc.extraction_mode or 'edited' }}" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Document Type</label>
+              <select name="doc_{{ loop.index0 }}_doc_type">
+                {% for dk, dl in doc_labels.items() %}
+                  <option value="{{ dk }}" {% if doc.doc_type == dk %}selected{% endif %}>{{ dl.en }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Filename / Document Name</label>
+              <input type="text" name="doc_{{ loop.index0 }}_filename" value="{{ doc.filename or '' }}" />
+            </div>
+            <div class="form-field">
+              <label>Name on Document</label>
+              <input type="text" name="doc_{{ loop.index0 }}_name" value="{{ doc.name or '' }}" />
+            </div>
+            <div class="form-field">
+              <label>Father's Name on Document</label>
+              <input type="text" name="doc_{{ loop.index0 }}_father_name" value="{{ doc.father_name or '' }}" />
+            </div>
+            <div class="form-field">
+              <label>DOB (YYYY-MM-DD)</label>
+              <input type="text" name="doc_{{ loop.index0 }}_dob" value="{{ doc.dob or '' }}" />
+            </div>
+            <div class="form-field">
+              <label>Annual Income (₹)</label>
+              <input type="number" name="doc_{{ loop.index0 }}_annual_income" value="{{ doc.annual_income if doc.annual_income is not none else '' }}" />
+            </div>
+            <div class="form-field">
+              <label>Issue Date (YYYY-MM-DD)</label>
+              <input type="text" name="doc_{{ loop.index0 }}_issue_date" value="{{ doc.issue_date or '' }}" />
+            </div>
+            <div class="form-field">
+              <label>Valid Until (YYYY-MM-DD)</label>
+              <input type="text" name="doc_{{ loop.index0 }}_valid_until" value="{{ doc.valid_until or '' }}" />
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="font-size:0.84rem; color:var(--muted);">No documents attached yet. Use the interactive flow to upload documents.</p>
+    {% endif %}
+
+    <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;">
+      <a href="{{ return_to }}" class="btn" style="text-decoration:none;">Cancel</a>
+      <button type="submit" class="btn btn-primary">Save Changes &amp; Return to Review →</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

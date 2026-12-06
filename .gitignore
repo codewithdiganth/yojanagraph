@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.pdf
+uploads/
+generated_pdfs/
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+*.db
+*.sqlite3
+instance/

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Create Profile — YojanaGraph{% endblock %}
+
+{% block content %}
+<div class="welcome-hero" style="max-width:640px; margin:24px auto;">
+  <div class="welcome-banner" style="padding:24px;">
+    <h2 style="font-size:1.55rem;">Create Citizen Profile</h2>
+    <p style="font-size:0.88rem;">Save your application review &amp; pack privately. YojanaGraph never stores Aadhaar numbers, plaintext passwords, OTPs, or bank account numbers.</p>
+  </div>
+  <div class="welcome-body" style="text-align:left;">
+    {% if error %}
+      <div class="discrepancy-item critical" style="margin-bottom:12px;">
+        <strong>{{ error }}</strong>
+      </div>
+    {% endif %}
+    <form method="post" action="/register">
+      <input type="hidden" name="next" value="{{ next_url }}" />
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="username">Username / Email</label>
+          <input id="username" name="username" type="text" required autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="password">Password (min 4 chars)</label>
+          <input id="password" name="password" type="password" required minlength="4" autocomplete="new-password" />
+        </div>
+        <div class="form-field">
+          <label for="full_name">Full Name</label>
+          <input id="full_name" name="full_name" type="text" required value="Ramesh Kumar" />
+        </div>
+        <div class="form-field">
+          <label for="father_name">Father's / Guardian's Name</label>
+          <input id="father_name" name="father_name" type="text" value="Suresh Gowda" />
+        </div>
+        <div class="form-field">
+          <label for="age">Age (Years)</label>
+          <input id="age" name="age" type="number" min="0" max="115" value="20" required />
+        </div>
+        <div class="form-field">
+          <label for="annual_income">Annual Income (₹)</label>
+          <input id="annual_income" name="annual_income" type="number" min="0" step="1000" value="140000" required />
+        </div>
+        <div class="form-field">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="area_type">Area Type</label>
+          <select id="area_type" name="area_type">
+            <option value="Rural">Rural</option>
+            <option value="Urban">Urban</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="role">Primary Citizen Role</label>
+          <select id="role" name="role">
+            <option value="student">Student</option>
+            <option value="senior_citizen">Senior Citizen</option>
+            <option value="daily_wage_worker">Daily-Wage Worker</option>
+            <option value="household">Household Member</option>
+            <option value="woman_head">Woman Head of Household</option>
+            <option value="farmer">Farmer / Agriculture</option>
+            <option value="entrepreneur">Entrepreneur / Self-Employed</option>
+            <option value="unemployed_graduate">Recent Unemployed Graduate</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="privacy-bar" style="margin-top:14px;">
+        <label class="consent-label">
+          <input type="checkbox" id="data_consent" name="data_consent" required />
+          <span>I consent to YojanaGraph storing my profile details, document metadata, and check results (excluding Aadhaar numbers, passwords, OTPs, and bank account numbers) to prepare my application summary.</span>
+        </label>
+      </div>
+
+      <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <a href="/login?next={{ next_url | urlencode }}" style="font-size:0.85rem; color:var(--primary); font-weight:600;">Already registered? Sign In</a>
+        <button type="submit" class="btn btn-primary">Create Profile &amp; Continue →</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

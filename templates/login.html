@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign In — YojanaGraph{% endblock %}
+
+{% block content %}
+<div class="welcome-hero" style="max-width:520px; margin:28px auto;">
+  <div class="welcome-banner" style="padding:26px 24px;">
+    <h2 style="font-size:1.55rem;">Citizen Sign In</h2>
+    <p style="font-size:0.88rem;">Sign in to review, edit, and prepare your welfare application pack securely.</p>
+  </div>
+  <div class="welcome-body" style="text-align:left;">
+    {% if error %}
+      <div class="discrepancy-item critical" style="margin-bottom:12px;">
+        <strong>{{ error }}</strong>
+      </div>
+    {% endif %}
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="{{ next_url }}" />
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <div class="form-field">
+          <label for="username">Username or Email</label>
+          <input id="username" name="username" type="text" required autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" />
+        </div>
+      </div>
+      <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <a href="/register?next={{ next_url | urlencode }}" style="font-size:0.85rem; color:var(--primary); font-weight:600;">New citizen? Create profile</a>
+        <button type="submit" class="btn btn-primary">Sign In →</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

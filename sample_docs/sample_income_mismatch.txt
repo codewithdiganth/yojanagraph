@@ -1,0 +1,7 @@
+Document Type: income_certificate
+Name: Ramesh K
+Father Name: Mahesh Gowda
+Annual Income: Rs. 2,85,000
+Issue Date: 2020-03-15
+Valid Until: 2025-03-15
+Note: Synthetic demo Income Certificate with Name, Father Name & Expiry mismatch

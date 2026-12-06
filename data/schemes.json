@@ -1,0 +1,3207 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "region": "Karnataka + Central India",
+    "disclaimer": "Illustrative eligibility rules for hackathon demonstration. Verify final guidelines on Seva Sindhu / SSP / MyScheme portals before filing.",
+    "last_updated": "2026-12-05",
+    "total_schemes": 101,
+    "source_catalog": "Central Flagship + 90 Karnataka Schemes Catalog"
+  },
+  "schemes": [
+    {
+      "id": "ka_vidyasiri",
+      "name": "Vidyasiri Food & Accommodation Scholarship",
+      "name_kn": "ವಿದ್ಯಾಸಿರಿ ಆಹಾರ ಮತ್ತು ವಸತಿ ವಿದ್ಯಾರ್ಥಿವೇತನ",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 16,
+      "max_age": 28,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "student"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "marks_card"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "₹1,500/month for 10 academic months (₹15,000/yr) toward hostel/mess costs.",
+      "benefit_summary_kn": "ವಾರ್ಷಿಕ ₹15,000 (10 ತಿಂಗಳಿಗೆ ತಿಂಗಳಿಗೆ ₹1,500) ವಸತಿ ಮತ್ತು ಆಹಾರ ಸಹಾಯಧನ.",
+      "mutually_exclusive_with": [
+        "nsp_post_matric",
+        "ka_ssp_merit"
+      ],
+      "conflict_reason": "State post-matric hostel stipends cannot be combined with central NSP or SSP merit scholarships for the same academic year.",
+      "conflict_reason_kn": "ಒಂದೇ ಶೈಕ್ಷಣಿಕ ವರ್ಷದಲ್ಲಿ ಕೇಂದ್ರ NSP ಅಥವಾ SSP ಮೆರಿಟ್ ವಿದ್ಯಾರ್ಥಿವೇತನದೊಂದಿಗೆ ವಿದ್ಯಾಸಿರಿ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "portal": "SSP Karnataka (ssp.postmatric.karnataka.gov.in)",
+      "apply_url": "https://ssp.postmatric.karnataka.gov.in/"
+    },
+    {
+      "id": "nsp_post_matric",
+      "name": "NSP Central Post-Matric Scholarship",
+      "name_kn": "ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಪೋರ್ಟಲ್ (NSP) ಪೋಸ್ಟ್-ಮೆಟ್ರಿಕ್",
+      "level": "Central",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "student"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "marks_card"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Up to ₹12,000/yr tuition and maintenance allowance via DBT.",
+      "benefit_summary_kn": "DBT ಮೂಲಕ ವಾರ್ಷಿಕ ₹12,000 ವರೆಗೆ ಬೋಧನಾ ಮತ್ತು ನಿರ್ವಹಣಾ ಭತ್ಯೆ.",
+      "mutually_exclusive_with": [
+        "ka_vidyasiri",
+        "ka_ssp_merit"
+      ],
+      "conflict_reason": "Duplicate post-matric scholarship rule prohibits holding both Central NSP and Karnataka state scholarships simultaneously.",
+      "conflict_reason_kn": "ಒಂದೇ ಸಮಯದಲ್ಲಿ ಕೇಂದ್ರ NSP ಮತ್ತು ರಾಜ್ಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಎರಡನ್ನೂ ಪಡೆಯಲು ನಿಯಮಗಳು ಅನುಮತಿಸುವುದಿಲ್ಲ.",
+      "portal": "National Scholarship Portal (scholarships.gov.in)",
+      "apply_url": "https://scholarships.gov.in/"
+    },
+    {
+      "id": "ka_ssp_merit",
+      "name": "Karnataka SSP Prize Money & Merit Grant",
+      "name_kn": "ಕರ್ನಾಟಕ SSP ಪ್ರೋತ್ಸಾಹಧನ ಮತ್ತು ಮೆರಿಟ್ ವಿದ್ಯಾರ್ಥಿವೇತನ",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 16,
+      "max_age": 26,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card"
+      ],
+      "annual_benefit_inr": 20000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "₹20,000/yr merit grant for higher-education students scoring 60%+.",
+      "benefit_summary_kn": "ಉನ್ನತ ಶಿಕ್ಷಣದಲ್ಲಿ 60%+ ಅಂಕ ಪಡೆದ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ವಾರ್ಷಿಕ ₹20,000 ಮೆರಿಟ್ ಸಹಾಯಧನ.",
+      "mutually_exclusive_with": [
+        "ka_vidyasiri",
+        "nsp_post_matric"
+      ],
+      "conflict_reason": "Cannot be stacked with Vidyasiri or NSP Post-Matric maintenance scholarships in the same degree cycle.",
+      "conflict_reason_kn": "ವಿದ್ಯಾಸಿರಿ ಅಥವಾ NSP ಪೋಸ್ಟ್-ಮೆಟ್ರಿಕ್ ವಿದ್ಯಾರ್ಥಿವೇತನದೊಂದಿಗೆ ಒಟ್ಟಿಗೆ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "portal": "SSP Karnataka (ssp.karnataka.gov.in)",
+      "apply_url": "https://ssp.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_yuva_nidhi",
+      "name": "Yuva Nidhi Graduate & Diploma Allowance",
+      "name_kn": "ಯುವ ನಿಧಿ ಪದವಿ ಮತ್ತು ಡಿಪ್ಲೊಮಾ ಭತ್ಯೆ",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 18,
+      "max_age": 28,
+      "max_income": 400000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 36000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "₹3,000/month (₹36,000/yr) transition stipend for recent graduates.",
+      "benefit_summary_kn": "ಇತ್ತೀಚಿನ ಪದವೀಧರರಿಗೆ ತಿಂಗಳಿಗೆ ₹3,000 (ವಾರ್ಷಿಕ ₹36,000) ಯುವ ನಿಧಿ ಭತ್ಯೆ.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_sandhya_suraksha",
+      "name": "Sandhya Suraksha Senior Citizen Pension",
+      "name_kn": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಹಿರಿಯ ನಾಗರಿಕರ ಪಿಂಚಣಿ",
+      "level": "Karnataka",
+      "category": "Senior Citizen",
+      "min_age": 65,
+      "max_age": null,
+      "max_income": 20000,
+      "gender": "All",
+      "role": [
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "age_proof",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 14400,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "₹1,200/month (₹14,400/yr) Karnataka social security pension for seniors 65+.",
+      "benefit_summary_kn": "65+ ವಯಸ್ಸಿನ ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ತಿಂಗಳಿಗೆ ₹1,200 (ವಾರ್ಷಿಕ ₹14,400) ಪಿಂಚಣಿ.",
+      "mutually_exclusive_with": [
+        "nsap_ignoaps",
+        "ka_widow_pension"
+      ],
+      "conflict_reason": "A beneficiary may draw only one monthly social security pension (Sandhya Suraksha vs IGNOAPS vs Widow Pension).",
+      "conflict_reason_kn": "ಒಬ್ಬ ಫಲಾನುಭವಿ ತಿಂಗಳಿಗೆ ಒಂದೇ ಸಾಮಾಜಿಕ ಭದ್ರತಾ ಪಿಂಚಣಿಯನ್ನು ಮಾತ್ರ ಪಡೆಯಬಹುದು.",
+      "portal": "Nadakacheri Karnataka (nadakacheri.karnataka.gov.in)",
+      "apply_url": "https://nadakacheri.karnataka.gov.in/"
+    },
+    {
+      "id": "nsap_ignoaps",
+      "name": "IGNOAPS National Old Age Pension",
+      "name_kn": "ಇಂದಿರಾ ಗಾಂಧಿ ರಾಷ್ಟ್ರೀಯ ವೃದ್ಧಾಪ್ಯ ಪಿಂಚಣಿ (IGNOAPS)",
+      "level": "Central",
+      "category": "Senior Citizen",
+      "min_age": 60,
+      "max_age": null,
+      "max_income": 100000,
+      "gender": "All",
+      "role": [
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "age_proof",
+        "income_certificate",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 7200,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "₹600/month (₹7,200/yr) pension starting at age 60 for low-income households.",
+      "benefit_summary_kn": "60+ ವಯಸ್ಸಿನ ಕಡಿಮೆ ಆದಾಯದ ಹಿರಿಯರಿಗೆ ತಿಂಗಳಿಗೆ ₹600 (ವಾರ್ಷಿಕ ₹7,200) ಪಿಂಚಣಿ.",
+      "mutually_exclusive_with": [
+        "ka_sandhya_suraksha",
+        "ka_widow_pension"
+      ],
+      "conflict_reason": "Cannot be combined with Karnataka Sandhya Suraksha or Destitute Widow monthly pension.",
+      "conflict_reason_kn": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ ಅಥವಾ ವಿಧವಾ ಪಿಂಚಣಿಯೊಂದಿಗೆ ಒಟ್ಟಿಗೆ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "portal": "NSAP Portal (nsap.dord.gov.in)",
+      "apply_url": "https://nsap.dord.gov.in/"
+    },
+    {
+      "id": "ka_widow_pension",
+      "name": "Karnataka Destitute & Senior Women Pension",
+      "name_kn": "ಕರ್ನಾಟಕ ನಿರ್ಗತಿಕ ಹಾಗೂ ಹಿರಿಯ ಮಹಿಳಾ ಪಿಂಚಣಿ",
+      "level": "Karnataka",
+      "category": "Senior Citizen",
+      "min_age": 40,
+      "max_age": null,
+      "max_income": 32000,
+      "gender": "Female",
+      "role": [
+        "senior_citizen",
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "age_proof",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 9600,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "₹800/month (₹9,600/yr) direct pension support for eligible women.",
+      "benefit_summary_kn": "ಅರ್ಹ ಮಹಿಳೆಯರಿಗೆ ತಿಂಗಳಿಗೆ ₹800 (ವಾರ್ಷಿಕ ₹9,600) ನೇರ ಪಿಂಚಣಿ.",
+      "mutually_exclusive_with": [
+        "ka_sandhya_suraksha",
+        "nsap_ignoaps",
+        "ka_gruha_lakshmi"
+      ],
+      "conflict_reason": "State social pension recipients cannot simultaneously receive Sandhya Suraksha, IGNOAPS, or Gruha Lakshmi overlapping cash transfers.",
+      "conflict_reason_kn": "ಸಂಧ್ಯಾ ಸುರಕ್ಷಾ, IGNOAPS ಅಥವಾ ಗೃಹ ಲಕ್ಷ್ಮಿ ಯೋಜನೆಗಳೊಂದಿಗೆ ಒಂದೇ ಸಮಯದಲ್ಲಿ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "portal": "Nadakacheri Karnataka (nadakacheri.karnataka.gov.in)",
+      "apply_url": "https://nadakacheri.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_kbocwwb_welfare",
+      "name": "KBOCWWB Construction & Daily-Wage Aid",
+      "name_kn": "ಕರ್ನಾಟಕ ಕಟ್ಟಡ ಮತ್ತು ದಿನಗೂಲಿ ಕಾರ್ಮಿಕ ಕಲ್ಯಾಣ ಸಹಾಯ",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 18,
+      "max_age": 60,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 18000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "₹18,000/yr combined toolkit, maternity/education & medical cash support.",
+      "benefit_summary_kn": "ನೋಂದಾಯಿತ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರಿಗೆ ವಾರ್ಷಿಕ ₹18,000 ಕಲ್ಯಾಣ ಮತ್ತು ಟೂಲ್‌ಕಿಟ್ ಸಹಾಯ.",
+      "mutually_exclusive_with": [
+        "pm_sym_pension"
+      ],
+      "conflict_reason": "State Labour Board pension/welfare enrollment conflicts with parallel PM-SYM unorganized worker pension registration.",
+      "conflict_reason_kn": "ರಾಜ್ಯ ಕಾರ್ಮಿಕ ಮಂಡಳಿ ಸಹಾಯಧನ ಮತ್ತು PM-SYM ಪಿಂಚಣಿ ನೋಂದಣಿ ಪರಸ್ಪರ ಪ್ರತ್ಯೇಕವಾಗಿವೆ.",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "pm_sym_pension",
+      "name": "PM Shram Yogi Maandhan (PM-SYM)",
+      "name_kn": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಶ್ರಮ ಯೋಗಿ ಮಾನ್-ಧನ್ ಯೋಜನೆ",
+      "level": "Central",
+      "category": "Daily-Wage Worker",
+      "min_age": 18,
+      "max_age": 40,
+      "max_income": 180000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Government matching pension contribution & assured ₹3,000/mo post-60.",
+      "benefit_summary_kn": "ಅಸಂಘಟಿತ ಕಾರ್ಮಿಕರಿಗೆ ಸರ್ಕಾರಿ ಸಮಾನ ಪಿಂಚಣಿ ಕೊಡುಗೆ (60ರ ನಂತರ ತಿಂಗಳಿಗೆ ₹3,000).",
+      "mutually_exclusive_with": [
+        "ka_kbocwwb_welfare"
+      ],
+      "conflict_reason": "Cannot be paired with overlapping statutory labour-board welfare pension coverage.",
+      "conflict_reason_kn": "ರಾಜ್ಯ ಕಾರ್ಮಿಕ ಕಲ್ಯಾಣ ಮಂಡಳಿಯ ಪಿಂಚಣಿ ಸೌಲಭ್ಯದೊಂದಿಗೆ ಒಟ್ಟಿಗೆ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "portal": "Maandhan Portal (maandhan.in)",
+      "apply_url": "https://maandhan.in/"
+    },
+    {
+      "id": "ka_eshram_accident",
+      "name": "e-Shram & Karnataka Ambedkar Karmika Suraksha",
+      "name_kn": "ಇ-ಶ್ರಮ್ ಮತ್ತು ಕಾರ್ಮಿಕ ಸುರಕ್ಷಾ ವಿಮಾ ಯೋಜನೆ",
+      "level": "Central",
+      "category": "Daily-Wage Worker",
+      "min_age": 16,
+      "max_age": 59,
+      "max_income": 300000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 6000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Zero-fee ₹2 lakh accident cover + emergency wage relief linkage.",
+      "benefit_summary_kn": "ಉಚಿತ ₹2 ಲಕ್ಷ ಅಪಘಾತ ವಿಮೆ ಮತ್ತು ತುರ್ತು ಕಾರ್ಮಿಕ ಪರಿಹಾರ ಸೌಲಭ್ಯ.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "e-Shram (eshram.gov.in)",
+      "apply_url": "https://eshram.gov.in/"
+    },
+    {
+      "id": "ka_gruha_lakshmi",
+      "name": "Gruha Lakshmi Women Household Assistance",
+      "name_kn": "ಗೃಹ ಲಕ್ಷ್ಮಿ ಮಹಿಳಾ ಕುಟುಂಬ ಮುಖ್ಯಸ್ಥರ ಸಹಾಯಧನ",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 200000,
+      "gender": "Female",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 24000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "₹2,000/month (₹24,000/yr) DBT to women heads of BPL/Antyodaya/APL households.",
+      "benefit_summary_kn": "ಕುಟುಂಬದ ಯಜಮಾನಿ ಮಹಿಳೆಗೆ ತಿಂಗಳಿಗೆ ₹2,000 (ವಾರ್ಷಿಕ ₹24,000) ನೇರ ನಗದು.",
+      "mutually_exclusive_with": [
+        "ka_widow_pension"
+      ],
+      "conflict_reason": "Single-benefit household cash rule excludes parallel Destitute Women Pension transfer in the same account.",
+      "conflict_reason_kn": "ಒಂದೇ ಕುಟುಂಬದಲ್ಲಿ ಗೃಹ ಲಕ್ಷ್ಮಿ ಮತ್ತು ನಿರ್ಗತಿಕ ಮಹಿಳಾ ಪಿಂಚಣಿ ಎರಡನ್ನೂ ಒಟ್ಟಿಗೆ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ.",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_gruha_jyothi",
+      "name": "Gruha Jyothi Free Electricity Guarantee",
+      "name_kn": "ಗೃಹ ಜ್ಯೋತಿ ಉಚಿತ ವಿದ್ಯುತ್ ಯೋಜನೆ",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 600000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "senior_citizen",
+        "student",
+        "farmer",
+        "entrepreneur"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 14400,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Up to 200 units/month free domestic electricity (avg ₹14,400/yr savings).",
+      "benefit_summary_kn": "ತಿಂಗಳಿಗೆ 200 ಯೂನಿಟ್ ವರೆಗೆ ಉಚಿತ ಗೃಹ ವಿದ್ಯುತ್ (ವಾರ್ಷಿಕ ಅಂದಾಜು ₹14,400 ಉಳಿತಾಯ).",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "pm_ab_ark",
+      "name": "Ayushman Bharat – Arogya Karnataka (AB-ArK)",
+      "name_kn": "ಆಯುಷ್ಮಾನ್ ಭಾರತ್ – ಆರೋಗ್ಯ ಕರ್ನಾಟಕ",
+      "level": "Central",
+      "category": "Healthcare",
+      "min_age": 0,
+      "max_age": null,
+      "max_income": 500000,
+      "gender": "All",
+      "role": [
+        "student",
+        "senior_citizen",
+        "daily_wage_worker",
+        "household",
+        "woman_head",
+        "farmer",
+        "entrepreneur"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 15000,
+      "coverage_limit_inr": 500000,
+      "benefit_type": "health_cover",
+      "benefit_summary": "Cashless hospitalisation cover up to ₹5,00,000/yr per family (est. ₹15,000/yr risk protection value).",
+      "benefit_summary_kn": "ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೆ ವಾರ್ಷಿಕ ₹5,00,000 ವರೆಗೆ ನಗದು ರಹಿತ ಆಸ್ಪತ್ರೆ ಚಿಕಿತ್ಸೆ ವಿಮೆ.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "AB-ArK / PM-JAY (beneficiary.nha.gov.in)",
+      "apply_url": "https://beneficiary.nha.gov.in/"
+    },
+    {
+      "id": "pmay_gramin",
+      "name": "PMAY-Gramin & Basava Vasati Rural Housing",
+      "name_kn": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಆವಾಸ್ (ಗ್ರಾಮೀಣ) ಮತ್ತು ಬಸವ ವಸತಿ ಯೋಜನೆ",
+      "level": "Central",
+      "category": "Housing",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 300000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "senior_citizen"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 120000,
+      "benefit_type": "housing_grant",
+      "benefit_summary": "₹1.20 lakh rural pucca house construction grant via DBT.",
+      "benefit_summary_kn": "ಗ್ರಾಮೀಣ ಪ್ರದೇಶದಲ್ಲಿ ಮನೆ ನಿರ್ಮಾಣಕ್ಕಾಗಿ ₹1.20 ಲಕ್ಷ ನೇರ ಸಹಾಯಧನ.",
+      "mutually_exclusive_with": [
+        "pmay_urban"
+      ],
+      "conflict_reason": "Applicants may claim housing subsidy under either Rural (PMAY-G) or Urban (PMAY-U), never both.",
+      "conflict_reason_kn": "ಗ್ರಾಮೀಣ (PMAY-G) ಅಥವಾ ನಗರ (PMAY-U) ವಸತಿ ಯೋಜನೆಗಳಲ್ಲಿ ಒಂದನ್ನು ಮಾತ್ರ ಪಡೆಯಬಹುದು.",
+      "portal": "PMAY-Gramin (pmayg.dord.gov.in)",
+      "apply_url": "https://pmayg.dord.gov.in/"
+    },
+    {
+      "id": "pmay_urban",
+      "name": "PMAY-Urban & Vajpayee Urban Housing",
+      "name_kn": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಆವಾಸ್ (ನಗರ) ಮತ್ತು ವಾಜಪೇಯಿ ವಸತಿ ಯೋಜನೆ",
+      "level": "Central",
+      "category": "Housing",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 300000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "senior_citizen"
+      ],
+      "area_type": "Urban",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "housing_grant",
+      "benefit_summary": "₹1.50 lakh urban affordable housing grant & interest subsidy.",
+      "benefit_summary_kn": "ನಗರ ಪ್ರದೇಶದ ಮನೆ ನಿರ್ಮಾಣ/ಖರೀದಿಗೆ ₹1.50 ಲಕ್ಷ ವಸತಿ ಸಹಾಯಧನ.",
+      "mutually_exclusive_with": [
+        "pmay_gramin"
+      ],
+      "conflict_reason": "Applicants may claim housing subsidy under either Urban (PMAY-U) or Rural (PMAY-G), never both.",
+      "conflict_reason_kn": "ನಗರ (PMAY-U) ಅಥವಾ ಗ್ರಾಮೀಣ (PMAY-G) ವಸತಿ ಯೋಜನೆಗಳಲ್ಲಿ ಒಂದನ್ನು ಮಾತ್ರ ಪಡೆಯಬಹುದು.",
+      "portal": "PMAY-Urban MIS (pmaymis.gov.in)",
+      "apply_url": "https://pmaymis.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_udyogini_scheme",
+      "name": "Karnataka Udyogini Scheme",
+      "name_kn": "Karnataka Udyogini Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "entrepreneur",
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Women & Household scheme (Loan, Subsidy) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_thayi_bhagya_scheme",
+      "name": "Karnataka Thayi Bhagya Scheme",
+      "name_kn": "Karnataka Thayi Bhagya Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Welfare Support) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_madilu_kit_scheme",
+      "name": "Karnataka Madilu Kit Scheme",
+      "name_kn": "Karnataka Madilu Kit Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Welfare Support) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_prasoothi_araika_scheme",
+      "name": "Karnataka Prasoothi Araika Scheme",
+      "name_kn": "Karnataka Prasoothi Araika Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Welfare Support) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_thayi_bhagya_plus_scheme",
+      "name": "Karnataka Thayi Bhagya Plus Scheme",
+      "name_kn": "Karnataka Thayi Bhagya Plus Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Welfare Support) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_samagra_mathru_arogya_palana_scheme",
+      "name": "Karnataka Samagra Mathru Arogya Palana Scheme",
+      "name_kn": "Karnataka Samagra Mathru Arogya Palana Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Welfare Support) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_krushi_aranya_protsaha_yojane",
+      "name": "Karnataka Krushi Aranya Protsaha Yojane",
+      "name_kn": "Karnataka Krushi Aranya Protsaha Yojane (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Agriculture",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 400000,
+      "gender": "All",
+      "role": [
+        "farmer",
+        "household"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 25000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Agriculture scheme (Agriculture) — est. ₹25,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಕೃಷಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹25,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Raitha Mitra / Agriculture Dept (raitamitra.karnataka.gov.in)",
+      "apply_url": "https://raitamitra.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_self_employment_scheme",
+      "name": "Karnataka Self Employment Scheme",
+      "name_kn": "Karnataka Self Employment Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 35000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Welfare Support) — est. ₹35,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹35,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_ganga_kalyana_scheme",
+      "name": "Karnataka Ganga Kalyana Scheme",
+      "name_kn": "Karnataka Ganga Kalyana Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Agriculture",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 400000,
+      "gender": "All",
+      "role": [
+        "farmer",
+        "household"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Agriculture scheme (Agriculture) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಕೃಷಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_bhagyalakshmi_scheme",
+      "name": "Karnataka Bhagyalakshmi Scheme",
+      "name_kn": "Karnataka Bhagyalakshmi Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 0,
+      "max_age": 18,
+      "max_income": 200000,
+      "gender": "Female",
+      "role": [
+        "household",
+        "woman_head"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 19300,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Financial Assistance) — est. ₹19,300/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹19,300 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_shrama_shakthi_loan_scheme",
+      "name": "Karnataka Shrama Shakthi Loan Scheme",
+      "name_kn": "Karnataka Shrama Shakthi Loan Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Loan) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KMDC Karnataka (kmdc.karnataka.gov.in)",
+      "apply_url": "https://kmdc.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_prabhuddha_overseas_scholarship_sch",
+      "name": "Karnataka Prabhuddha Overseas Scholarship Scheme",
+      "name_kn": "Karnataka Prabhuddha Overseas Scholarship Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 600000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "marks_card"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Education) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_schedule_caste_marriage_assistance_",
+      "name": "Karnataka Schedule Caste Marriage Assistance Scheme",
+      "name_kn": "Karnataka Schedule Caste Marriage Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage, Financial Assistance) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_sc_inter_caste_couple_marriage_assi",
+      "name": "Karnataka SC Inter Caste Couple Marriage Assistance Scheme",
+      "name_kn": "Karnataka SC Inter Caste Couple Marriage Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_sc_widow_re_marriage_assistance_sch",
+      "name": "Karnataka SC Widow Re-Marriage Assistance Scheme",
+      "name_kn": "Karnataka SC Widow Re-Marriage Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "Female",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_sc_intra_caste_marriage_assistance_",
+      "name": "Karnataka SC Intra Caste Marriage Assistance Scheme",
+      "name_kn": "Karnataka SC Intra Caste Marriage Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage, Financial Assistance) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_schedule_tribe_marriage_assistance_",
+      "name": "Karnataka Schedule Tribe Marriage Assistance Scheme",
+      "name_kn": "Karnataka Schedule Tribe Marriage Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_st_inter_caste_marriage_assistance_",
+      "name": "Karnataka ST Inter Caste Marriage Assistance Scheme",
+      "name_kn": "Karnataka ST Inter Caste Marriage Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_st_intra_caste_marriage_assistance_",
+      "name": "Karnataka ST Intra Caste Marriage Assistance Scheme",
+      "name_kn": "Karnataka ST Intra Caste Marriage Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage, Financial Assistance) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_st_widow_re_marriage_assistance_sch",
+      "name": "Karnataka ST Widow Re-Marriage Assistance Scheme",
+      "name_kn": "Karnataka ST Widow Re-Marriage Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "Female",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage, Financial Assistance) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_anna_bhagya_scheme",
+      "name": "Karnataka Anna Bhagya Scheme",
+      "name_kn": "Karnataka Anna Bhagya Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "senior_citizen",
+        "farmer",
+        "student"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Women & Household scheme (Welfare Support) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Ahara Karnataka (ahara.karnataka.gov.in)",
+      "apply_url": "https://ahara.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_uchita_prayana_scheme",
+      "name": "Karnataka Uchita Prayana Scheme",
+      "name_kn": "Karnataka Uchita Prayana Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 10,
+      "max_age": null,
+      "max_income": 1000000,
+      "gender": "Female",
+      "role": [
+        "student",
+        "daily_wage_worker",
+        "household",
+        "woman_head",
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Women & Household scheme (Welfare Support) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_shakti_scheme",
+      "name": "Karnataka Shakti Scheme",
+      "name_kn": "Karnataka Shakti Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 10,
+      "max_age": null,
+      "max_income": 1000000,
+      "gender": "Female",
+      "role": [
+        "student",
+        "daily_wage_worker",
+        "household",
+        "woman_head",
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Women & Household scheme (Welfare Support) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_swavalambi_sarathi_scheme",
+      "name": "Karnataka Swavalambi Sarathi Scheme",
+      "name_kn": "Karnataka Swavalambi Sarathi Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Subsidy) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KMDC Karnataka (kmdc.karnataka.gov.in)",
+      "apply_url": "https://kmdc.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_vrutti_protsaha_loan_scheme",
+      "name": "Karnataka Vrutti Protsaha Loan Scheme",
+      "name_kn": "Karnataka Vrutti Protsaha Loan Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Loan) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KMDC Karnataka (kmdc.karnataka.gov.in)",
+      "apply_url": "https://kmdc.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_shramashakthi_special_women_scheme",
+      "name": "Karnataka Shramashakthi Special Women Scheme",
+      "name_kn": "Karnataka Shramashakthi Special Women Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "entrepreneur",
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Women & Household scheme (Loan) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KMDC Karnataka (kmdc.karnataka.gov.in)",
+      "apply_url": "https://kmdc.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_community_based_training_scheme",
+      "name": "Karnataka Community Based Training Scheme",
+      "name_kn": "Karnataka Community Based Training Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Welfare Support) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Backward Classes Welfare Dept (bcwd.karnataka.gov.in)",
+      "apply_url": "https://bcwd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_arivu_education_loan_scheme",
+      "name": "Karnataka Arivu Education Loan Scheme",
+      "name_kn": "Karnataka Arivu Education Loan Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 600000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Student scheme (Loan) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KMDC Karnataka (kmdc.karnataka.gov.in)",
+      "apply_url": "https://kmdc.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_loan_scheme_for_overseas_education",
+      "name": "Karnataka Loan Scheme For Overseas Education",
+      "name_kn": "Karnataka Loan Scheme For Overseas Education (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 600000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "marks_card"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Loan) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KMDC Karnataka (kmdc.karnataka.gov.in)",
+      "apply_url": "https://kmdc.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_gruha_arogya_yojana",
+      "name": "Karnataka Gruha Arogya Yojana",
+      "name_kn": "Karnataka Gruha Arogya Yojana (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Healthcare",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 500000,
+      "gender": "All",
+      "role": [
+        "student",
+        "senior_citizen",
+        "daily_wage_worker",
+        "household",
+        "woman_head",
+        "farmer"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "health_cover",
+      "benefit_summary": "Karnataka Healthcare scheme (Health) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಆರೋಗ್ಯ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_direct_loan_for_business_enterprise",
+      "name": "Karnataka Direct Loan For Business Enterprises Scheme",
+      "name_kn": "Karnataka Direct Loan For Business Enterprises Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Loan) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KMDC Karnataka (kmdc.karnataka.gov.in)",
+      "apply_url": "https://kmdc.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_subsidy_scheme_for_self_help_groups",
+      "name": "Karnataka Subsidy Scheme for Self Help Groups of Minorities",
+      "name_kn": "Karnataka Subsidy Scheme for Self Help Groups of Minorities (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Subsidy) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KMDC Karnataka (kmdc.karnataka.gov.in)",
+      "apply_url": "https://kmdc.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_santwana_scheme",
+      "name": "Karnataka Santwana Scheme",
+      "name_kn": "Karnataka Santwana Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Loan, Subsidy) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_sikhligar_s_community_development_s",
+      "name": "Karnataka Sikhligar's Community Development Scheme",
+      "name_kn": "Karnataka Sikhligar's Community Development Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 35000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Subsidy) — est. ₹35,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹35,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_incentive_scheme_for_sericulture_re",
+      "name": "Karnataka Incentive Scheme for Sericulture Reelers",
+      "name_kn": "Karnataka Incentive Scheme for Sericulture Reelers (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Agriculture",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 400000,
+      "gender": "All",
+      "role": [
+        "farmer",
+        "household"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 25000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Agriculture scheme (Loan, Subsidy) — est. ₹25,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಕೃಷಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹25,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Raitha Mitra / Agriculture Dept (raitamitra.karnataka.gov.in)",
+      "apply_url": "https://raitamitra.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_stipend_to_law_graduates_scheme",
+      "name": "Karnataka Stipend to LAW Graduates Scheme",
+      "name_kn": "Karnataka Stipend to LAW Graduates Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 21,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 48000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Financial Assistance) — est. ₹48,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹48,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_ambedkar_karmika_sahaya_hastha_sche",
+      "name": "Karnataka Ambedkar Karmika Sahaya Hastha Scheme",
+      "name_kn": "Karnataka Ambedkar Karmika Sahaya Hastha Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 18,
+      "max_age": 60,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Daily-Wage Worker scheme (Safety Program, Health) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_ksrtc_arogya_scheme",
+      "name": "Karnataka KSRTC Arogya Scheme",
+      "name_kn": "Karnataka KSRTC Arogya Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Healthcare",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 500000,
+      "gender": "All",
+      "role": [
+        "student",
+        "senior_citizen",
+        "daily_wage_worker",
+        "household",
+        "woman_head",
+        "farmer"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "health_cover",
+      "benefit_summary": "Karnataka Healthcare scheme (Health) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಆರೋಗ್ಯ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_thayi_magu_sahaya_hastha_scheme",
+      "name": "Karnataka Thayi Magu Sahaya Hastha Scheme",
+      "name_kn": "Karnataka Thayi Magu Sahaya Hastha Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Financial Assistance) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_pension_scheme_for_construction_wor",
+      "name": "Karnataka Pension Scheme for Construction Workers",
+      "name_kn": "Karnataka Pension Scheme for Construction Workers (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 60,
+      "max_age": null,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 36000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Daily-Wage Worker scheme (Pension) — est. ₹36,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹36,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [
+        "ka_sandhya_suraksha",
+        "nsap_ignoaps",
+        "pm_sym_pension"
+      ],
+      "conflict_reason": "Construction worker pension cannot be combined with Sandhya Suraksha, IGNOAPS, or PM-SYM.",
+      "conflict_reason_kn": "Construction worker pension cannot be combined with Sandhya Suraksha, IGNOAPS, or PM-SYM.",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_disability_pension_ex_gratia_scheme",
+      "name": "Karnataka Disability Pension & Ex- Gratia Scheme for Construction Workers",
+      "name_kn": "Karnataka Disability Pension & Ex- Gratia Scheme for Construction Workers (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 60,
+      "max_age": null,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 36000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Daily-Wage Worker scheme (Pension) — est. ₹36,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹36,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [
+        "ka_sandhya_suraksha",
+        "nsap_ignoaps",
+        "pm_sym_pension"
+      ],
+      "conflict_reason": "Construction worker pension cannot be combined with Sandhya Suraksha, IGNOAPS, or PM-SYM.",
+      "conflict_reason_kn": "Construction worker pension cannot be combined with Sandhya Suraksha, IGNOAPS, or PM-SYM.",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_yuvanidhi_plus_scheme",
+      "name": "Karnataka Yuvanidhi Plus Scheme",
+      "name_kn": "Karnataka Yuvanidhi Plus Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 18,
+      "max_age": 28,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 36000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Scholarship) — est. ₹36,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹36,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_medical_assistance_karmika_arogya_b",
+      "name": "Karnataka Medical Assistance (Karmika Arogya Bhagya) Scheme",
+      "name_kn": "Karnataka Medical Assistance (Karmika Arogya Bhagya) Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 18,
+      "max_age": 60,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Daily-Wage Worker scheme (Financial Assistance) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_marriage_assistance_scheme_bocw_wel",
+      "name": "Karnataka Marriage Assistance Scheme (BOCW Welfare Board)",
+      "name_kn": "Karnataka Marriage Assistance Scheme (BOCW Welfare Board) (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 18,
+      "max_age": 60,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Daily-Wage Worker scheme (Financial Assistance) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_maternity_benefit_delivery_assistan",
+      "name": "Karnataka Maternity Benefit / Delivery Assistance Scheme",
+      "name_kn": "Karnataka Maternity Benefit / Delivery Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 250000,
+      "gender": "Female",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Daily-Wage Worker scheme (Financial Assistance) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_funeral_expense_and_ex_gratia_assis",
+      "name": "Karnataka Funeral Expense and Ex-Gratia Assistance Scheme",
+      "name_kn": "Karnataka Funeral Expense and Ex-Gratia Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 18,
+      "max_age": 60,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Daily-Wage Worker scheme (Financial Assistance) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_educational_assistance_scheme",
+      "name": "Karnataka Educational Assistance Scheme",
+      "name_kn": "Karnataka Educational Assistance Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Education) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Backward Classes Welfare Dept (bcwd.karnataka.gov.in)",
+      "apply_url": "https://bcwd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_accident_assistance_scheme_for_cons",
+      "name": "Karnataka Accident Assistance Scheme for Construction Workers",
+      "name_kn": "Karnataka Accident Assistance Scheme for Construction Workers (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Daily-Wage Worker",
+      "min_age": 18,
+      "max_age": 60,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 25000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Daily-Wage Worker scheme (Financial Assistance) — est. ₹25,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ದಿನಗೂಲಿ ಕಾರ್ಮಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹25,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_arogya_sanjeevini_scheme",
+      "name": "Karnataka Arogya Sanjeevini Scheme",
+      "name_kn": "Karnataka Arogya Sanjeevini Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Healthcare",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 500000,
+      "gender": "All",
+      "role": [
+        "student",
+        "senior_citizen",
+        "daily_wage_worker",
+        "household",
+        "woman_head",
+        "farmer"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "health_cover",
+      "benefit_summary": "Karnataka Healthcare scheme (Health) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಆರೋಗ್ಯ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_mathru_poorna_yojana",
+      "name": "Karnataka Mathru Poorna Yojana",
+      "name_kn": "Karnataka Mathru Poorna Yojana (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Safety Program) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_dr_puneeth_rajkumar_hrudaya_jyothi_",
+      "name": "Karnataka Dr Puneeth Rajkumar Hrudaya Jyothi Scheme",
+      "name_kn": "Karnataka Dr Puneeth Rajkumar Hrudaya Jyothi Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Healthcare",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 500000,
+      "gender": "All",
+      "role": [
+        "student",
+        "senior_citizen",
+        "daily_wage_worker",
+        "household",
+        "woman_head",
+        "farmer"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "health_cover",
+      "benefit_summary": "Karnataka Healthcare scheme (Health) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಆರೋಗ್ಯ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_free_bus_pass_scheme_for_students",
+      "name": "Karnataka Free Bus Pass Scheme for Students",
+      "name_kn": "Karnataka Free Bus Pass Scheme for Students (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "marks_card"
+      ],
+      "annual_benefit_inr": 6000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Student scheme (Welfare Support) — est. ₹6,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹6,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_yeshasvini_scheme",
+      "name": "Karnataka Yeshasvini Scheme",
+      "name_kn": "Karnataka Yeshasvini Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Healthcare",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 500000,
+      "gender": "All",
+      "role": [
+        "farmer",
+        "household",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 25000,
+      "benefit_type": "health_cover",
+      "benefit_summary": "Karnataka Healthcare scheme (Health) — est. ₹25,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಆರೋಗ್ಯ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹25,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_chethana_scheme",
+      "name": "Karnataka Chethana Scheme",
+      "name_kn": "Karnataka Chethana Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Women & Household scheme (Financial Assistance) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_dhanashree_scheme",
+      "name": "Karnataka Dhanashree Scheme",
+      "name_kn": "Karnataka Dhanashree Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Women & Household",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 300000,
+      "gender": "Female",
+      "role": [
+        "entrepreneur",
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Women & Household scheme (Financial Assistance, Business) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಮಹಿಳಾ ಮತ್ತು ಕುಟುಂಬ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_bharat_jodo_yuva_sanghas_scheme",
+      "name": "Karnataka Bharat Jodo Yuva Sanghas Scheme",
+      "name_kn": "Karnataka Bharat Jodo Yuva Sanghas Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 35000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Welfare Support) — est. ₹35,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹35,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_vipra_swa_udyama_nera_sala_scheme",
+      "name": "Karnataka Vipra Swa Udyama Nera Sala Scheme",
+      "name_kn": "Karnataka Vipra Swa Udyama Nera Sala Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 35000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Loan, Subsidy, Business) — est. ₹35,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹35,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_sandhya_kiran_scheme",
+      "name": "Karnataka Sandhya Kiran Scheme",
+      "name_kn": "Karnataka Sandhya Kiran Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Healthcare",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 500000,
+      "gender": "All",
+      "role": [
+        "student",
+        "senior_citizen",
+        "daily_wage_worker",
+        "household",
+        "woman_head",
+        "farmer"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "ration_card"
+      ],
+      "annual_benefit_inr": 12000,
+      "benefit_type": "health_cover",
+      "benefit_summary": "Karnataka Healthcare scheme (Health) — est. ₹12,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಆರೋಗ್ಯ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹12,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Arogya Karnataka / Health Dept (arogya.karnataka.gov.in)",
+      "apply_url": "https://arogya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_dr_b_r_ambedkar_international_schol",
+      "name": "Karnataka Dr B.R. Ambedkar International Scholarship Scheme",
+      "name_kn": "Karnataka Dr B.R. Ambedkar International Scholarship Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "marks_card"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Scholarship) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_vidyarthi_sahayahasta_scheme",
+      "name": "Karnataka Vidyarthi Sahayahasta Scheme",
+      "name_kn": "Karnataka Vidyarthi Sahayahasta Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Welfare Support) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Backward Classes Welfare Dept (bcwd.karnataka.gov.in)",
+      "apply_url": "https://bcwd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_rajiv_gandhi_entrepreneurship_progr",
+      "name": "Karnataka Rajiv Gandhi Entrepreneurship Program",
+      "name_kn": "Karnataka Rajiv Gandhi Entrepreneurship Program (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Scholarship) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Backward Classes Welfare Dept (bcwd.karnataka.gov.in)",
+      "apply_url": "https://bcwd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_arya_vysya_aahara_vahini_scheme",
+      "name": "Karnataka Arya Vysya Aahara Vahini Scheme",
+      "name_kn": "Karnataka Arya Vysya Aahara Vahini Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 35000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Fund Support, Subsidy) — est. ₹35,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹35,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_vasavi_jalashakthi_scheme",
+      "name": "Karnataka Vasavi Jalashakthi Scheme",
+      "name_kn": "Karnataka Vasavi Jalashakthi Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Agriculture",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 400000,
+      "gender": "All",
+      "role": [
+        "farmer",
+        "household"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 25000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Agriculture scheme (Loan, Financial Assistance) — est. ₹25,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಕೃಷಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹25,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Raitha Mitra / Agriculture Dept (raitamitra.karnataka.gov.in)",
+      "apply_url": "https://raitamitra.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_udyoga_nidhi_scheme",
+      "name": "Karnataka Udyoga Nidhi Scheme",
+      "name_kn": "Karnataka Udyoga Nidhi Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 35000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Job) — est. ₹35,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹35,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_shramika_nivasa_scheme",
+      "name": "Karnataka Shramika Nivasa Scheme",
+      "name_kn": "Karnataka Shramika Nivasa Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Housing",
+      "min_age": 18,
+      "max_age": 60,
+      "max_income": 250000,
+      "gender": "All",
+      "role": [
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "labour_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "housing_grant",
+      "benefit_summary": "Karnataka Housing scheme (Housing) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಸತಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "KBOCWWB Karnataka (kbocwwb.karnataka.gov.in)",
+      "apply_url": "https://kbocwwb.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_chief_minister_raitha_chaitanya_sch",
+      "name": "Karnataka Chief Minister Raitha Chaitanya Scheme",
+      "name_kn": "Karnataka Chief Minister Raitha Chaitanya Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Agriculture",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 400000,
+      "gender": "All",
+      "role": [
+        "farmer",
+        "household"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 25000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Agriculture scheme (Welfare Support) — est. ₹25,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಕೃಷಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹25,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Raitha Mitra / Agriculture Dept (raitamitra.karnataka.gov.in)",
+      "apply_url": "https://raitamitra.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_chief_minister_negila_yogi_scheme",
+      "name": "Karnataka Chief Minister Negila Yogi Scheme",
+      "name_kn": "Karnataka Chief Minister Negila Yogi Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Agriculture",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 400000,
+      "gender": "All",
+      "role": [
+        "farmer",
+        "household"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 25000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Agriculture scheme (Agriculture) — est. ₹25,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಕೃಷಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹25,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Raitha Mitra / Agriculture Dept (raitamitra.karnataka.gov.in)",
+      "apply_url": "https://raitamitra.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_chief_minister_raitha_vidya_nidhi_s",
+      "name": "Karnataka Chief Minister Raitha Vidya Nidhi Scheme",
+      "name_kn": "Karnataka Chief Minister Raitha Vidya Nidhi Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "farmer"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 11000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Scholarship) — est. ₹11,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹11,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Raitha Mitra / Agriculture Dept (raitamitra.karnataka.gov.in)",
+      "apply_url": "https://raitamitra.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_chief_minister_s_vidyarthi_sahaya_h",
+      "name": "Karnataka Chief Minister's Vidyarthi Sahaya Hasta Scheme",
+      "name_kn": "Karnataka Chief Minister's Vidyarthi Sahaya Hasta Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Free Coaching) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Backward Classes Welfare Dept (bcwd.karnataka.gov.in)",
+      "apply_url": "https://bcwd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_elevate_nxt_scheme",
+      "name": "Karnataka ELEVATE NxT Scheme",
+      "name_kn": "Karnataka ELEVATE NxT Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 1000000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 100000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Business, Fund Support) — est. ₹100,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹100,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Startup Karnataka (missionstartupkarnataka.org)",
+      "apply_url": "https://missionstartupkarnataka.org/"
+    },
+    {
+      "id": "ka_karnataka_elevate_minorities_scheme",
+      "name": "Karnataka ELEVATE Minorities Scheme",
+      "name_kn": "Karnataka ELEVATE Minorities Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 1000000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 100000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Business, Fund Support) — est. ₹100,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹100,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Startup Karnataka (missionstartupkarnataka.org)",
+      "apply_url": "https://missionstartupkarnataka.org/"
+    },
+    {
+      "id": "ka_karnataka_sir_c_v_raman_scholarship_scheme",
+      "name": "Karnataka Sir C.V. Raman Scholarship Scheme",
+      "name_kn": "Karnataka Sir C.V. Raman Scholarship Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 600000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Scholarship) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "SSP Karnataka (ssp.postmatric.karnataka.gov.in)",
+      "apply_url": "https://ssp.postmatric.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_chief_minister_s_kaushalya_karnataka_yojana_c",
+      "name": "Chief Minister's Kaushalya Karnataka Yojana (CMKKY)",
+      "name_kn": "Chief Minister's Kaushalya Karnataka Yojana (CMKKY) (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "All",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 15000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Welfare Support) — est. ₹15,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹15,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Backward Classes Welfare Dept (bcwd.karnataka.gov.in)",
+      "apply_url": "https://bcwd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_akrama_sakrama_scheme",
+      "name": "Karnataka Akrama Sakrama Scheme",
+      "name_kn": "Karnataka Akrama Sakrama Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Housing",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 300000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "farmer",
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "housing_grant",
+      "benefit_summary": "Karnataka Housing scheme (Housing) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಸತಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "RGRHCL Ashraya Housing (ashraya.karnataka.gov.in)",
+      "apply_url": "https://ashraya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_swa_sahaya_sangagalige_uttejena_yoj",
+      "name": "Karnataka Swa Sahaya Sangagalige Uttejena Yojana",
+      "name_kn": "Karnataka Swa Sahaya Sangagalige Uttejena Yojana (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Business & Loans",
+      "min_age": 18,
+      "max_age": 55,
+      "max_income": 450000,
+      "gender": "All",
+      "role": [
+        "entrepreneur",
+        "daily_wage_worker",
+        "household",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 35000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Business & Loans scheme (Loan, Subsidy, Financial Assistance) — est. ₹35,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಉದ್ಯಮ ಮತ್ತು ಸಾಲ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹35,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Seva Sindhu (sevasindhu.karnataka.gov.in)",
+      "apply_url": "https://sevasindhu.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_sanchi_honnamma_scholarship_scheme",
+      "name": "Karnataka Sanchi Honnamma Scholarship Scheme",
+      "name_kn": "Karnataka Sanchi Honnamma Scholarship Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "Female",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Scholarship) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Backward Classes Welfare Dept (bcwd.karnataka.gov.in)",
+      "apply_url": "https://bcwd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_namma_mane_scheme",
+      "name": "Karnataka Namma Mane Scheme",
+      "name_kn": "Karnataka Namma Mane Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Housing",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 300000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "farmer",
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "housing_grant",
+      "benefit_summary": "Karnataka Housing scheme (Housing) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಸತಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "RGRHCL Ashraya Housing (ashraya.karnataka.gov.in)",
+      "apply_url": "https://ashraya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_kittur_rani_chennamma_puraskar_scho",
+      "name": "Karnataka Kittur Rani Chennamma Puraskar Scholarship Scheme",
+      "name_kn": "Karnataka Kittur Rani Chennamma Puraskar Scholarship Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Student",
+      "min_age": 15,
+      "max_age": 30,
+      "max_income": 350000,
+      "gender": "Female",
+      "role": [
+        "student",
+        "unemployed_graduate"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "marks_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 10000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Student scheme (Scholarship) — est. ₹10,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿದ್ಯಾರ್ಥಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹10,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Backward Classes Welfare Dept (bcwd.karnataka.gov.in)",
+      "apply_url": "https://bcwd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_krishi_bhagya_scheme",
+      "name": "Karnataka Krishi Bhagya Scheme",
+      "name_kn": "Karnataka Krishi Bhagya Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Agriculture",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 400000,
+      "gender": "All",
+      "role": [
+        "farmer",
+        "household"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 25000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Agriculture scheme (Financial Assistance) — est. ₹25,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಕೃಷಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹25,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Raitha Mitra / Agriculture Dept (raitamitra.karnataka.gov.in)",
+      "apply_url": "https://raitamitra.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_dr_babu_jagjivan_ram_charmakarara_h",
+      "name": "Karnataka Dr. Babu Jagjivan Ram Charmakarara Housing Scheme",
+      "name_kn": "Karnataka Dr. Babu Jagjivan Ram Charmakarara Housing Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Housing",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 300000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "farmer",
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook",
+        "caste_certificate"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "housing_grant",
+      "benefit_summary": "Karnataka Housing scheme (Financial Assistance) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಸತಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "RGRHCL Ashraya Housing (ashraya.karnataka.gov.in)",
+      "apply_url": "https://ashraya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_endosalfan_victim_pension_scheme",
+      "name": "Karnataka Endosalfan Victim Pension Scheme",
+      "name_kn": "Karnataka Endosalfan Victim Pension Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Senior Citizen",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 150000,
+      "gender": "All",
+      "role": [
+        "senior_citizen",
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "age_proof",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 9600,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Senior Citizen scheme (Pension) — est. ₹9,600/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಹಿರಿಯ ನಾಗರಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹9,600 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Nadakacheri Karnataka (nadakacheri.karnataka.gov.in)",
+      "apply_url": "https://nadakacheri.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_manaswini_pension_scheme",
+      "name": "Karnataka Manaswini Pension Scheme",
+      "name_kn": "Karnataka Manaswini Pension Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Senior Citizen",
+      "min_age": 40,
+      "max_age": null,
+      "max_income": 150000,
+      "gender": "Female",
+      "role": [
+        "senior_citizen",
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "age_proof",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 9600,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Senior Citizen scheme (Pension) — est. ₹9,600/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಹಿರಿಯ ನಾಗರಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹9,600 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [
+        "ka_sandhya_suraksha",
+        "ka_widow_pension"
+      ],
+      "conflict_reason": "Manaswini unmarried/divorced women pension cannot be combined with Sandhya Suraksha or Widow Pension.",
+      "conflict_reason_kn": "Manaswini unmarried/divorced women pension cannot be combined with Sandhya Suraksha or Widow Pension.",
+      "portal": "Nadakacheri Karnataka (nadakacheri.karnataka.gov.in)",
+      "apply_url": "https://nadakacheri.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_mythri_pension_scheme",
+      "name": "Karnataka Mythri Pension Scheme",
+      "name_kn": "Karnataka Mythri Pension Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Senior Citizen",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 150000,
+      "gender": "All",
+      "role": [
+        "senior_citizen",
+        "woman_head",
+        "household"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "age_proof",
+        "income_certificate",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 9600,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Senior Citizen scheme (Pension) — est. ₹9,600/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಹಿರಿಯ ನಾಗರಿಕರ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹9,600 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [
+        "ka_sandhya_suraksha",
+        "nsap_ignoaps"
+      ],
+      "conflict_reason": "Mythri pension cannot be combined with other state/central social security pensions.",
+      "conflict_reason_kn": "Mythri pension cannot be combined with other state/central social security pensions.",
+      "portal": "Nadakacheri Karnataka (nadakacheri.karnataka.gov.in)",
+      "apply_url": "https://nadakacheri.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_land_purchase_scheme",
+      "name": "Karnataka Land Purchase Scheme",
+      "name_kn": "Karnataka Land Purchase Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Agriculture",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 400000,
+      "gender": "Female",
+      "role": [
+        "farmer",
+        "household"
+      ],
+      "area_type": "Rural",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 100000,
+      "benefit_type": "subsidy",
+      "benefit_summary": "Karnataka Agriculture scheme (Welfare Support) — est. ₹100,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ಕೃಷಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹100,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_chief_minister_s_adivasi_gruha_bhag",
+      "name": "Karnataka Chief Minister's Adivasi Gruha Bhagya Yojana",
+      "name_kn": "Karnataka Chief Minister's Adivasi Gruha Bhagya Yojana (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Housing",
+      "min_age": 18,
+      "max_age": null,
+      "max_income": 300000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker",
+        "farmer",
+        "senior_citizen"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "ration_card",
+        "bank_passbook",
+        "caste_certificate"
+      ],
+      "annual_benefit_inr": 150000,
+      "benefit_type": "housing_grant",
+      "benefit_summary": "Karnataka Housing scheme (Housing) — est. ₹150,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಸತಿ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹150,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "RGRHCL Ashraya Housing (ashraya.karnataka.gov.in)",
+      "apply_url": "https://ashraya.karnataka.gov.in/"
+    },
+    {
+      "id": "ka_karnataka_sarala_samuhika_vivah_scheme",
+      "name": "Karnataka Sarala Samuhika Vivah Scheme",
+      "name_kn": "Karnataka Sarala Samuhika Vivah Scheme (ಕರ್ನಾಟಕ)",
+      "level": "Karnataka",
+      "category": "Marriage & Welfare",
+      "min_age": 18,
+      "max_age": 45,
+      "max_income": 200000,
+      "gender": "All",
+      "role": [
+        "household",
+        "woman_head",
+        "daily_wage_worker"
+      ],
+      "area_type": "All",
+      "required_docs": [
+        "aadhaar",
+        "income_certificate",
+        "caste_certificate",
+        "age_proof",
+        "bank_passbook"
+      ],
+      "annual_benefit_inr": 50000,
+      "benefit_type": "direct_cash",
+      "benefit_summary": "Karnataka Marriage & Welfare scheme (Marriage, Financial Assistance) — est. ₹50,000/yr value.",
+      "benefit_summary_kn": "ಕರ್ನಾಟಕ ವಿವಾಹ ಮತ್ತು ಕಲ್ಯಾಣ ಯೋಜನೆ — ಅಂದಾಜು ವಾರ್ಷಿಕ ₹50,000 ಮೌಲ್ಯದ ನೆರವು.",
+      "mutually_exclusive_with": [],
+      "conflict_reason": "",
+      "conflict_reason_kn": "",
+      "portal": "Social Welfare Dept Karnataka (swd.karnataka.gov.in)",
+      "apply_url": "https://swd.karnataka.gov.in/"
+    }
+  ]
+}

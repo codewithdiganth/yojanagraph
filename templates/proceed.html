@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+{% block title %}Proceed with Application #{{ application.id }} — YojanaGraph{% endblock %}
+
+{% block content %}
+<nav class="stepper-bar" aria-label="Application Steps">
+  <a href="/?app_id={{ application.id }}&step=welcome&return_to=/proceed/{{ application.id }}" class="step-pill done" style="text-decoration:none;">1. Choose Language</a>
+  <a href="/?app_id={{ application.id }}&step=intake&return_to=/proceed/{{ application.id }}" class="step-pill done" style="text-decoration:none;">2. Personal Info &amp; Documents</a>
+  <a href="/?app_id={{ application.id }}&step=results&return_to=/proceed/{{ application.id }}" class="step-pill done" style="text-decoration:none;">3. Schemes</a>
+  <span class="step-pill active">4. Proceed</span>
+</nav>
+
+{% set is_ready = application.status in ['Prepared for Submission', 'Demo Submitted (Simulated)'] %}
+
+{% if error_message %}
+  <div class="discrepancy-item critical" style="max-width:780px; margin:0 auto 16px;">
+    <strong>{{ error_message }}</strong>
+  </div>
+{% endif %}
+
+{% if not is_ready %}
+  <!-- Single final Proceed screen when all document checks pass -->
+  <section class="card" style="max-width:780px; margin:16px auto; border:2px solid var(--emerald);">
+    <div class="card-header">
+      <div>
+        <span class="badge badge-emerald" style="font-size:0.82rem; margin-bottom:6px;">✅ All checks passed</span>
+        <h2 class="card-title" style="font-size:1.3rem;">Ready to Proceed — Application #{{ application.id }}</h2>
+        <p class="card-sub">All uploaded documents match your profile cleanly. Confirm below to generate your final Application Pack.</p>
+      </div>
+      <a href="/review/{{ application.id }}" style="font-size:0.82rem; color:var(--primary); font-weight:600;">View full details</a>
+    </div>
+
+    <div style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Student Name</div>
+          <div style="font-size:1.02rem; font-weight:800;">{{ field_values.full_name or '-' }}</div>
+        </div>
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; color:var(--muted); text-transform:uppercase;">Scheme Selected</div>
+          <div style="font-size:1.02rem; font-weight:800;">{{ scheme.name }}</div>
+          <div style="font-size:0.8rem; color:var(--emerald); font-weight:700;">₹{{ "{:,}".format(scheme.annual_benefit_inr or 0) }}/yr · {{ scheme.level }}</div>
+        </div>
+      </div>
+
+      <div style="font-size:0.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:6px;">
+        Documents Checked
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        {% for doc in documents %}
+          <span class="badge badge-emerald" style="font-size:0.8rem; padding:5px 10px;">
+            ✓ {{ doc_labels.get(doc.doc_type, {}).get('en', doc.doc_type) }}
+          </span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <form id="proceed-form" method="post" action="/proceed/{{ application.id }}">
+      <div style="margin-bottom:16px;">
+        <label class="consent-label">
+          <input type="checkbox" id="proceed-confirm-checkbox" name="confirm_accurate" value="on" />
+          <span>I confirm the information is correct and belongs to me.</span>
+        </label>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <a href="/review/{{ application.id }}" style="font-size:0.84rem; color:var(--muted); font-weight:600;">View full details</a>
+        <button id="proceed-submit-btn" type="submit" class="btn btn-primary" style="padding:12px 32px; font-size:1rem;" disabled>
+          Proceed
+        </button>
+      </div>
+    </form>
+  </section>
+
+{% else %}
+  <!-- Success screen after Proceed -->
+  <section id="proceed-success-screen" class="card" style="max-width:880px; margin:16px auto; border:2px solid var(--emerald); background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 26%);">
+    {% if demo_mode and application.status == 'Demo Submitted (Simulated)' %}
+      <div class="discrepancy-item warning" style="border:2px solid #d97706; background:#fef3c7; margin-bottom:14px;">
+        <strong>SIMULATED: This was not sent to any government portal.</strong>
+      </div>
+    {% endif %}
+
+    <div class="card-header">
+      <div>
+        <span class="badge {{ 'badge-amber' if application.status == 'Demo Submitted (Simulated)' else 'badge-emerald' }}" style="font-size:0.82rem; margin-bottom:6px;">
+          Status: {{ application.status }}
+        </span>
+        <h2 class="card-title" style="color:#065f46; font-size:1.35rem;">Your application is ready</h2>
+        <p class="card-sub" style="color:#047857; font-weight:600;">
+          You will log in and submit on the official portal yourself.
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <a href="/proceed/{{ application.id }}/pdf" class="btn btn-primary" style="text-decoration:none;">
+          Download PDF Summary
+        </a>
+        {% if demo_mode and application.status == 'Prepared for Submission' %}
+          <form method="post" action="/proceed/{{ application.id }}/simulate" style="display:inline;">
+            <button id="simulate-submission-btn" type="submit" class="btn btn-amber">
+              Simulate Submission
+            </button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px; font-size:0.84rem; display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+      <a href="/review/{{ application.id }}" style="color:var(--primary); font-weight:600;">View full details</a>
+      {% if can_open_portal %}
+        <a href="{{ scheme.official_url }}" target="_blank" rel="noopener noreferrer" style="color:var(--muted); font-weight:600;">
+          Optional: open the official portal ↗
+        </a>
+      {% elif scheme.status == 'Pending Verification' %}
+        <span style="color:#92400e; font-size:0.8rem;">Official portal link is Pending Verification.</span>
+      {% endif %}
+    </div>
+
+    <!-- Portal Data Requirements Check -->
+    <h3 style="margin:10px 0 8px; font-size:0.96rem;">Portal Data Requirements Check</h3>
+    {% if not portal_requirements.verified %}
+      <div class="discrepancy-item warning" style="margin-bottom:14px;">
+        <strong>Portal data requirements not yet verified for this scheme. Check the official portal.</strong>
+      </div>
+    {% else %}
+      <table class="queue-table" style="margin-bottom:14px;">
+        <thead>
+          <tr>
+            <th>Required Field</th>
+            <th>Value</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in portal_requirements['items'] %}
+            <tr>
+              <th>{{ item.label }}</th>
+              <td><code>{{ item.value or '-' }}</code></td>
+              <td>
+                {% if item.status == 'found' %}
+                  <span class="badge badge-emerald">Found</span>
+                {% elif item.status == 'missing' %}
+                  <span class="badge badge-red">Missing — {{ item.reason }}</span>
+                {% else %}
+                  <span class="badge badge-amber">Needs checking — {{ item.reason }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+
+    <!-- Copy-fields pack -->
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:10px 0 8px;">
+      <h3 style="margin:0; font-size:0.96rem;">Copy Fields Pack</h3>
+      <button type="button" id="copy-all-fields-btn" class="btn btn-sm btn-primary">Copy all</button>
+    </div>
+    {% set pack_rows = portal_requirements.pack_fields if portal_requirements.verified else copy_fields %}
+    <table class="queue-table" style="margin-bottom:16px;">
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Value</th>
+          <th style="text-align:right;">Copy</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cf in pack_rows %}
+          <tr>
+            <th>{{ cf.label }}</th>
+            <td><code>{{ cf.value }}</code></td>
+            <td style="text-align:right;">
+              <button type="button" class="btn btn-sm btn-outline-green copy-field-btn" data-copy-label="{{ cf.label }}" data-copy-value="{{ cf.value }}">
+                Copy
+              </button>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- Masked Identity Numbers (No Copy buttons for sensitive IDs) -->
+    {% if id_record and (id_record.aadhaar_format_passed or id_record.pan_format_passed) %}
+      <h3 style="margin:10px 0 8px; font-size:0.96rem;">Identity Numbers (Masked)</h3>
+      <table class="queue-table" style="margin-bottom:16px;">
+        <tbody>
+          {% if id_record.aadhaar_format_passed %}
+            <tr>
+              <th>Aadhaar</th>
+              <td><code>{{ id_record.aadhaar_masked }}</code> <span class="badge badge-emerald">Format check passed</span></td>
+              <td style="font-size:0.8rem; color:var(--muted);">Type your full Aadhaar number yourself on the official portal.</td>
+            </tr>
+          {% endif %}
+          {% if id_record.pan_format_passed %}
+            <tr>
+              <th>PAN</th>
+              <td><code>{{ id_record.pan_masked }}</code> <span class="badge badge-emerald">Format check passed</span></td>
+              <td style="font-size:0.8rem; color:var(--muted);">Enter your full PAN yourself on the official portal.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    {% endif %}
+
+    <!-- Required documents checklist -->
+    <h3 style="margin:10px 0 8px; font-size:0.96rem;">Required Documents Checklist</h3>
+    <ul style="margin:0 0 16px; padding-left:20px; font-size:0.86rem;">
+      {% for item in checklist_items %}
+        <li>
+          <strong>{{ item.label }}</strong> —
+          {% if item.present %}
+            <span class="badge badge-emerald">✓ Provided</span>
+          {% else %}
+            <span class="badge badge-red">Missing</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+
+    <!-- How to apply -->
+    <h3 style="margin:10px 0 8px; font-size:0.96rem;">How to apply</h3>
+    <div style="padding:12px 14px; border-radius:10px; background:#f8fafc; border:1px solid var(--border); font-size:0.86rem;">
+      {% if scheme.application_instructions %}
+        <ol style="margin:0; padding-left:20px;">
+          {% for step_text in scheme.application_instructions %}
+            <li style="margin-bottom:4px;">{{ step_text }}</li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p style="margin:0; color:var(--muted); font-weight:600;">
+          Application instructions not yet verified. Visit the official portal.
+        </p>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const cb = document.getElementById("proceed-confirm-checkbox");
+    const btn = document.getElementById("proceed-submit-btn");
+    if (cb && btn) {
+      const sync = () => { btn.disabled = !cb.checked; };
+      cb.addEventListener("change", sync);
+      sync();
+    }
+
+    document.querySelectorAll(".copy-field-btn").forEach((copyBtn) => {
+      copyBtn.addEventListener("click", async () => {
+        const val = copyBtn.getAttribute("data-copy-value") || "";
+        try {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(val);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = val;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = orig; }, 1400);
+        } catch {
+          // ignore clipboard errors
+        }
+      });
+    });
+
+    const copyAllBtn = document.getElementById("copy-all-fields-btn");
+    if (copyAllBtn) {
+      copyAllBtn.addEventListener("click", async () => {
+        const lines = [];
+        document.querySelectorAll(".copy-field-btn").forEach((btn) => {
+          const lbl = btn.getAttribute("data-copy-label") || "";
+          const val = btn.getAttribute("data-copy-value") || "";
+          if (lbl) lines.push(`${lbl}: ${val}`);
+        });
+        const text = lines.join("\n");
+        try {
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(text);
+          }
+          const orig = copyAllBtn.textContent;
+          copyAllBtn.textContent = "Copied all!";
+          setTimeout(() => { copyAllBtn.textContent = orig; }, 1500);
+        } catch {
+          // ignore
+        }
+      });
+    }
+  })();
+</script>
+{% endblock %}
